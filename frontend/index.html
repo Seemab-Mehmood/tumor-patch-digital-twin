@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Wearable Tumor Patch Scan &amp; Predictive Digital Twin</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Clinical Telemetry Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="6" stroke="#00e5ff" stroke-width="1.6" stroke-opacity="0.7" />
+            <path d="M5 15h4l2.4-6.2L15 19.5l2.4-4.5H23" stroke="#00e5ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="14" cy="14" r="1.5" fill="#ff3366" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>TUMOR PATCH SCAN</h1>
+          <span class="brand-sub">WEARABLE BIOPHYSICS DIGITAL TWIN</span>
+        </div>
+        <div id="conn-pill" class="status-pill connecting" title="WebSocket binary stream state">
+          <span id="conn-dot" class="pulse-dot"></span>
+          <span id="conn-text">CONNECTING</span>
+        </div>
+      </div>
+
+      <div class="topbar-metrics">
+        <div class="metric-chip clock-chip">
+          <span class="chip-label">CLOCK</span>
+          <span id="clock-readout" class="mono-val">DAY 00.0 <span class="sep">|</span> 0.0h</span>
+        </div>
+        <div class="metric-chip">
+          <span class="chip-label">CELLS</span>
+          <span id="hdr-agents" class="mono-val">26,000 AGENTS</span>
+        </div>
+        <div class="metric-chip">
+          <span class="chip-label">SIM STEP</span>
+          <span id="hdr-latency" class="mono-val lat-good">0.0 ms</span>
+        </div>
+        <div class="metric-chip">
+          <span class="chip-label">STREAM</span>
+          <span id="hdr-fps" class="mono-val">20 FPS</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div id="alert-banner" class="alert-banner nominal" title="Automated biophysical treatment resistance monitor">
+          <span class="alert-led"></span>
+          <div class="alert-copy">
+            <span id="alert-severity" class="alert-title">NOMINAL</span>
+            <span id="alert-meta" class="alert-sub mono-val">+0.00&sigma; &bull; WITHIN ENVELOPE</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Synchronized 2x2 Clinical Dashboard Grid -->
+    <main class="dashboard-grid">
+      <!-- PANEL A: Live Cellular Microenvironment (WebGL2) -->
+      <section class="panel" id="panel-microenv">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="panel-tag">A</span>
+            <h2>LIVE CELLULAR MICROENVIRONMENT</h2>
+            <span id="pde-mode-badge" class="micro-badge cyan">OXYGEN + CONTOURS</span>
+          </div>
+          <div class="panel-header-right">
+            <span id="microenv-meta" class="mono-subtle">O&#8322; 0.00 &bull; ECM 3.0 kPa</span>
+            <span id="resistant-badge" class="micro-badge magenta">RES CLONES 5.0%</span>
+          </div>
+        </div>
+
+        <div class="microenv-body">
+          <div class="microenv-viewport" id="microenv-stage">
+            <div class="canvas-square-wrap" id="webgl-wrap">
+              <canvas id="webgl-microenv"></canvas>
+              <canvas id="microenv-hud"></canvas>
+            </div>
+            <div class="pde-colorbar" id="pde-colorbar">
+              <span id="cbar-max" class="mono-val">1.0</span>
+              <div id="cbar-gradient" class="cbar-track mode-oxygen"></div>
+              <span id="cbar-min" class="mono-val">0.0</span>
+              <span id="cbar-label" class="cbar-title">O&#8322;</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="microenv-legend">
+          <div class="leg-item">
+            <span class="swatch prolif"></span>
+            <span class="leg-name">Prolif</span>
+            <span id="cnt-prolif" class="mono-val">10,500</span>
+          </div>
+          <div class="leg-item">
+            <span class="swatch resistant"></span>
+            <span class="leg-name">Res</span>
+            <span id="cnt-res-pct" class="mono-val">5.0%</span>
+          </div>
+          <div class="leg-item">
+            <span class="swatch hypoxic"></span>
+            <span class="leg-name">Hypoxic</span>
+            <span id="cnt-hyp" class="mono-val">4,500</span>
+          </div>
+          <div class="leg-item">
+            <span class="swatch necrotic"></span>
+            <span class="leg-name">Necrotic</span>
+            <span id="cnt-nec" class="mono-val">2,000</span>
+          </div>
+          <div class="leg-item">
+            <span class="swatch tcell"></span>
+            <span class="leg-name">T-Cell</span>
+            <span id="cnt-tcell" class="mono-val">3,000</span>
+          </div>
+          <div class="leg-item">
+            <span class="swatch stromal"></span>
+            <span class="leg-name">Stromal</span>
+            <span id="cnt-stromal" class="mono-val">6,000</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL B: Wearable Patch Telemetry & Live Diff -->
+      <section class="panel" id="panel-patch">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="panel-tag">B</span>
+            <h2>WEARABLE PATCH TELEMETRY &amp; LIVE DIFF</h2>
+          </div>
+          <div class="panel-header-right">
+            <span id="patch-baseline-age" class="micro-badge slate">BASELINE &Delta;t 0.0h</span>
+            <span id="patch-filter-badge" class="micro-badge emerald">KALMAN+SAVGOL ON</span>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-tile">
+            <span class="kpi-label">dV/dt GROWTH</span>
+            <div class="kpi-value-row">
+              <span id="kpi-dvdt" class="kpi-val mono-val">+0.0</span>
+              <span class="kpi-unit">mm&sup3;/d</span>
+            </div>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">&Delta;E STIFFNESS</span>
+            <div class="kpi-value-row">
+              <span id="kpi-delta-e" class="kpi-val mono-val">+0.00</span>
+              <span class="kpi-unit">kPa</span>
+            </div>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">&Delta;&phi; PHASE ANGLE</span>
+            <div class="kpi-value-row">
+              <span id="kpi-delta-phi" class="kpi-val mono-val">+0.00</span>
+              <span class="kpi-unit">deg</span>
+            </div>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">INVASION FRONT v</span>
+            <div class="kpi-value-row">
+              <span id="kpi-front-v" class="kpi-val mono-val">+0.000</span>
+              <span class="kpi-unit">mm/d</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hw-live-strip" id="hw-live-strip">
+          <span id="hw-source-pill" class="micro-badge cyan">BLE SIM</span>
+          <span class="hw-stat"><i class="hw-k">AD5940 50kHz</i> <b id="hw-phi50" class="mono-val">6.4&deg;</b></span>
+          <span class="hw-stat"><i class="hw-k">Optical StO&#8322;</i> <b id="hw-sto2" class="mono-val">74.2%</b></span>
+          <span class="hw-stat"><i class="hw-k">IMU NLMS</i> <b id="hw-imu-rej" class="mono-val">+0.0 dB</b></span>
+          <span id="hw-contact-badge" class="micro-badge emerald">QA GOOD</span>
+        </div>
+
+        <div class="patch-charts">
+          <div class="chart-box patch-primary">
+            <div class="chart-overlay-bar">
+              <span class="chart-title">64-CH ULTRASOUND STIFFNESS SCAN (0&ndash;20 mm)</span>
+              <div class="inline-legend">
+                <span><i class="line-swatch dashed-slate"></i>24h Baseline</span>
+                <span><i class="line-swatch solid-emerald"></i>Live Scan</span>
+                <span><i class="area-swatch red-diff"></i>+&Delta;E Stiffening</span>
+              </div>
+            </div>
+            <canvas id="canvas-patch-profile"></canvas>
+          </div>
+
+          <div class="chart-box patch-secondary">
+            <div class="chart-overlay-bar">
+              <span class="chart-title">BIO-IMPEDANCE PHASE ANGLE &phi; (RAW vs FILTERED)</span>
+              <span id="phase-live-readout" class="mono-subtle">RAW 0.00&deg; &bull; FILT 0.00&deg;</span>
+            </div>
+            <canvas id="canvas-phase-strip"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL C: Predictive Trajectory & Biophysical Model Fit -->
+      <section class="panel" id="panel-forecast">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="panel-tag">C</span>
+            <h2>PREDICTIVE TRAJECTORY &amp; BIOPHYSICAL FIT</h2>
+          </div>
+          <div class="panel-header-right">
+            <button type="button" id="btn-toggle-cf-overlay" class="cf-pill-btn active" title="Overlay Adaptive Therapy counterfactual schedules">COUNTERFACTUALS ON</button>
+            <span id="forecast-horizon-badge" class="micro-badge cyan">14-DAY QMC</span>
+          </div>
+        </div>
+
+        <div class="param-strip">
+          <div class="param-tile">
+            <span class="param-label">&rho; PROLIFERATION</span>
+            <div class="param-val-row">
+              <span id="param-rho" class="mono-val">0.150</span>
+              <span id="param-rho-std" class="param-std mono-val">&plusmn;0.22</span>
+            </div>
+          </div>
+          <div class="param-tile">
+            <span class="param-label">D DIFFUSION</span>
+            <div class="param-val-row">
+              <span id="param-d" class="mono-val">0.040</span>
+              <span id="param-d-std" class="param-std mono-val">&plusmn;0.14</span>
+            </div>
+          </div>
+          <div class="param-tile">
+            <span class="param-label">14-DAY FORECAST</span>
+            <div class="param-val-row">
+              <span id="param-f14" class="mono-val">0.0</span>
+              <span class="param-std">mm&sup3;</span>
+            </div>
+          </div>
+          <div class="param-tile">
+            <span class="param-label">MODEL FIT RMSE</span>
+            <div class="param-val-row">
+              <span id="param-rmse" class="mono-val">0.0</span>
+              <span class="param-std">mm&sup3;</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="forecast-alert-bar" class="forecast-alert-bar nominal">
+          <span class="alert-bar-dot"></span>
+          <span id="forecast-alert-msg">Tumor response within predicted biophysical envelope.</span>
+        </div>
+
+        <div class="chart-box forecast-main">
+          <div class="chart-overlay-bar">
+            <span class="chart-title">TUMOR VOLUME BURDEN (mm&sup3;) &amp; +14d FORECAST</span>
+            <div class="inline-legend" id="forecast-legend">
+              <span><i class="dot-swatch raw-dot"></i>Raw</span>
+              <span><i class="line-swatch solid-cyan"></i>Filtered</span>
+              <span><i class="line-swatch dashed-emerald"></i>Forecast</span>
+              <span><i class="line-swatch dashed-rose"></i>MTD</span>
+              <span><i class="line-swatch solid-violet"></i>Adaptive Opt</span>
+              <span><i class="line-swatch dashed-amber"></i>Expected Tx</span>
+            </div>
+          </div>
+          <canvas id="canvas-forecast"></canvas>
+        </div>
+      </section>
+
+      <!-- PANEL D: Control & Perturbation Deck -->
+      <section class="panel" id="panel-controls">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="panel-tag">D</span>
+            <h2>CONTROL &amp; COUNTERFACTUAL DECK</h2>
+          </div>
+          <div class="panel-header-right">
+            <div class="deck-tabs" role="tablist">
+              <button type="button" class="deck-tab active" data-tab="protocols">Protocols</button>
+              <button type="button" class="deck-tab" data-tab="adaptive">Adaptive Opt</button>
+              <button type="button" class="deck-tab" data-tab="hardware">BLE / AD5940</button>
+            </div>
+            <span id="active-pert-count" class="micro-badge slate">BASELINE</span>
+          </div>
+        </div>
+
+        <div class="control-deck">
+          <!-- TAB 1: Protocols & Acquisition -->
+          <div class="deck-tab-pane active" id="tab-protocols">
+          <!-- Perturbation Buttons -->
+          <div class="deck-section">
+            <div class="section-label">BIOPHYSICAL PERTURBATION PROTOCOLS</div>
+            <div class="perturb-grid">
+              <button type="button" class="perturb-btn rose" id="btn-therapy" data-perturb="targeted_therapy">
+                <div class="pbtn-top">
+                  <span class="pbtn-led"></span>
+                  <span class="pbtn-state">IDLE</span>
+                </div>
+                <span class="pbtn-title">Administer Targeted Therapy</span>
+                <span class="pbtn-sub">Vascular drug PDE &bull; clonal selection</span>
+              </button>
+
+              <button type="button" class="perturb-btn amber" id="btn-hypoxia" data-perturb="hypoxia_angiogenesis">
+                <div class="pbtn-top">
+                  <span class="pbtn-led"></span>
+                  <span class="pbtn-state">IDLE</span>
+                </div>
+                <span class="pbtn-title">Induce Hypoxia / Angiogenesis</span>
+                <span class="pbtn-sub">Core ischemia &rarr; VEGF rim surge</span>
+              </button>
+
+              <button type="button" class="perturb-btn cyan" id="btn-immune" data-perturb="immune_checkpoint">
+                <div class="pbtn-top">
+                  <span class="pbtn-led"></span>
+                  <span class="pbtn-state">IDLE</span>
+                </div>
+                <span class="pbtn-title">Immune Checkpoint Blockade</span>
+                <span class="pbtn-sub">CD8+ T-cell recruitment &amp; lysis</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Transport & Export -->
+          <div class="deck-section">
+            <div class="transport-row">
+              <button type="button" class="action-btn primary" id="btn-play-pause">
+                <span id="play-pause-icon">&#10074;&#10074;</span>
+                <span id="play-pause-label">Pause</span>
+              </button>
+              <button type="button" class="action-btn danger" id="btn-reset">
+                <span>&#8635;</span>
+                <span>Reset Simulation</span>
+              </button>
+              <button type="button" class="action-btn export" id="btn-export-csv">
+                <span>&#8615;</span>
+                <span>Export Telemetry CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Real-Time Sliders -->
+          <div class="deck-section sliders-section">
+            <div class="slider-row">
+              <div class="slider-meta">
+                <label for="slider-hz">Patch Sampling Frequency</label>
+                <span id="val-hz" class="mono-val slider-readout">20 Hz</span>
+              </div>
+              <input id="slider-hz" type="range" min="5" max="30" step="1" value="20" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-meta">
+                <label for="slider-speed">Simulation Speed</label>
+                <span id="val-speed" class="mono-val slider-readout">1.0x</span>
+              </div>
+              <input id="slider-speed" type="range" min="0.5" max="4.0" step="0.1" value="1.0" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-meta">
+                <label for="slider-noise">Physiological Noise Level</label>
+                <span id="val-noise" class="mono-val slider-readout">100%</span>
+              </div>
+              <input id="slider-noise" type="range" min="0" max="200" step="5" value="100" />
+            </div>
+          </div>
+
+          <!-- Signal Filter Toggle & PDE Layer Segmented Control -->
+          <div class="deck-section bottom-controls">
+            <div class="filter-toggle-card">
+              <div class="filter-info">
+                <span class="section-label">SIGNAL DENOISING</span>
+                <span class="filter-name">Adaptive Kalman + SavGol</span>
+              </div>
+              <label class="switch" title="Toggle NIS-Adaptive Kalman & Savitzky-Golay filter">
+                <input type="checkbox" id="toggle-filter" checked />
+                <span class="switch-track"></span>
+              </label>
+              <span id="val-filter" class="mono-val filter-state on">ON</span>
+            </div>
+
+            <div class="overlay-card">
+              <span class="section-label">PDE FIELD LAYER</span>
+              <div class="segmented-group" role="group" aria-label="PDE Field Overlay">
+                <button type="button" class="seg-btn active" data-overlay="oxygen">Oxygen + Contours</button>
+                <button type="button" class="seg-btn" data-overlay="ecm">ECM Stiffness</button>
+                <button type="button" class="seg-btn" data-overlay="drug">Drug Diffusion</button>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <!-- TAB 2: Adaptive Therapy Counterfactual Optimizer -->
+          <div class="deck-tab-pane" id="tab-adaptive">
+            <div class="cf-rec-banner" id="cf-rec-banner">
+              <span class="micro-badge violet" id="cf-loop-badge">LOOP OFF</span>
+              <span id="cf-rec-text">Computing optimal adaptive holiday schedule...</span>
+            </div>
+
+            <div class="cf-sliders-grid">
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <label for="slider-cf-pause">Pause Drug Threshold</label>
+                  <span id="val-cf-pause" class="mono-val slider-readout">50%</span>
+                </div>
+                <input id="slider-cf-pause" type="range" min="30" max="85" step="5" value="50" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <label for="slider-cf-resume">Resume Threshold</label>
+                  <span id="val-cf-resume" class="mono-val slider-readout">95%</span>
+                </div>
+                <input id="slider-cf-resume" type="range" min="70" max="105" step="5" value="95" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <label for="slider-cf-dose">Dose Intensity</label>
+                  <span id="val-cf-dose" class="mono-val slider-readout">100%</span>
+                </div>
+                <input id="slider-cf-dose" type="range" min="40" max="140" step="10" value="100" />
+              </div>
+            </div>
+
+            <table class="cf-table">
+              <thead>
+                <tr>
+                  <th>Strategy</th>
+                  <th>TTP</th>
+                  <th>vs MTD</th>
+                  <th>Final Res</th>
+                  <th>Dose Saved</th>
+                </tr>
+              </thead>
+              <tbody id="cf-table-body">
+                <tr><td colspan="5" class="mono-subtle">Waiting for telemetry...</td></tr>
+              </tbody>
+            </table>
+
+            <div class="transport-row">
+              <button type="button" class="action-btn primary" id="btn-apply-optimal">Engage Optimal Adaptive</button>
+              <button type="button" class="action-btn export" id="btn-apply-combo">Apply Combo + Checkpoint</button>
+              <button type="button" class="action-btn danger" id="btn-stop-adaptive">Stop Adaptive Loop</button>
+            </div>
+          </div>
+
+          <!-- TAB 3: Real Hardware Ingestion & BLE/Serial AD5940+StO2+IMU Simulator -->
+          <div class="deck-tab-pane" id="tab-hardware">
+            <div class="hw-card-grid">
+              <div class="hw-metric-box">
+                <span class="kpi-label">AD5940 EIS (5–250 kHz)</span>
+                <span id="hw-tab-eis" class="mono-val hw-big">440&Omega; | 6.4&deg;</span>
+                <span id="hw-tab-contact" class="mono-subtle">Contact: 520&Omega; (GOOD)</span>
+              </div>
+              <div class="hw-metric-box">
+                <span class="kpi-label">OPTICAL NIRS StO&#8322; (660/850nm)</span>
+                <span id="hw-tab-sto2" class="mono-val hw-big">74.2%</span>
+                <span id="hw-tab-perf" class="mono-subtle">Raw 74.5% &bull; PI 3.1%</span>
+              </div>
+              <div class="hw-metric-box">
+                <span class="kpi-label">3-AXIS IMU NLMS CANCELLER</span>
+                <span id="hw-tab-imu" class="mono-val hw-big">+0.0 dB</span>
+                <span id="hw-tab-xyz" class="mono-subtle">Motion 0.05g &bull; Seq #0</span>
+              </div>
+            </div>
+
+            <div class="hw-toggles-row">
+              <div class="filter-toggle-card">
+                <div class="filter-info">
+                  <span class="section-label">PATCH STREAM</span>
+                  <span class="filter-name">BLE/Serial Sim</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-hw-sim" checked />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+              <div class="filter-toggle-card">
+                <div class="filter-info">
+                  <span class="section-label">ARTIFACT FILTER</span>
+                  <span class="filter-name">IMU Motion NLMS</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-hw-nlms" checked />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="transport-row">
+              <button type="button" class="action-btn" id="btn-hw-burst">Motion Burst: OFF</button>
+              <button type="button" class="action-btn danger" id="btn-hw-peel">Peel-Off Fault: OFF</button>
+              <button type="button" class="action-btn primary" id="btn-hw-inject">Inject CRC-16 Packet</button>
+            </div>
+            <div class="hw-api-hint mono-subtle">
+              Live External Ingress: <b>POST /api/ingest/hardware</b> &bull; <b>WS /ws/hardware</b> (80-byte CRC-16 BLE frame)
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="/static/app.js"></script>
+</body>
+</html>
