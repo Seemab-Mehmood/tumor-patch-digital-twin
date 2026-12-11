@@ -44,6 +44,10 @@ st.set_page_config(
 st.markdown(
     """
     <style>
+      .block-container {
+        max-width: 100% !important;
+        padding: 1.2rem 1.4rem 1.4rem 1.4rem !important;
+      }
       .stApp {
         background: radial-gradient(circle at 18% 0%, #0d1a33 0%, #060a12 60%);
         color: #e6f0ff;
@@ -56,18 +60,49 @@ st.markdown(
         background: #0b1222;
         border: 1px solid #1c2b47;
         border-radius: 8px;
-        padding: 8px 12px;
+        padding: 7px 10px;
       }
       div[data-testid="stMetricLabel"] {
-        font-size: 11px !important;
+        font-size: 10.5px !important;
         color: #8ea4c8 !important;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.05em;
       }
       div[data-testid="stMetricValue"] {
         font-family: Consolas, "JetBrains Mono", monospace;
-        font-size: 20px !important;
+        font-size: 16px !important;
         color: #00e5ff !important;
+      }
+      .kpi-grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 7px;
+        margin-bottom: 8px;
+      }
+      .kpi-card {
+        background: #0b1222;
+        border: 1px solid #1c2b47;
+        border-radius: 7px;
+        padding: 7px 9px;
+      }
+      .kpi-lbl {
+        font-size: 9.5px;
+        font-weight: 700;
+        color: #8ea4c8;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .kpi-num {
+        font-family: Consolas, monospace;
+        font-size: 15px;
+        font-weight: 700;
+        color: #00e5ff;
+        margin-top: 2px;
+      }
+      .kpi-sub {
+        font-family: Consolas, monospace;
+        font-size: 10px;
+        color: #7c93b8;
       }
       .twin-banner {
         display: flex;
@@ -447,12 +482,12 @@ def _plot_patch_scan(r: PatchReading) -> go.Figure:
         template="plotly_dark",
         paper_bgcolor="#070c17",
         plot_bgcolor="#070c17",
-        height=230,
-        margin=dict(l=38, r=14, t=26, b=32),
-        title=dict(text="64-Ch Ultrasound Elastography Scan (0–20 mm Aperture)", font=dict(size=12, color="#9cb3d6")),
+        height=240,
+        margin=dict(l=40, r=14, t=48, b=34),
+        title=dict(text="64-Ch Ultrasound Elastography (0–20 mm)", y=0.96, font=dict(size=12, color="#9cb3d6")),
         xaxis=dict(title="Lateral Position (mm)", gridcolor="#17243d"),
         yaxis=dict(title="Stiffness (kPa)", gridcolor="#17243d"),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, font=dict(size=10)),
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(size=10)),
     )
     return fig
 
@@ -710,20 +745,32 @@ def main() -> None:
                 '<div class="panel-hdr"><span class="panel-tag">B</span>Wearable Patch Telemetry, Live Diff &amp; BLE/Serial AD5940 + StO&#8322; + IMU</div>',
                 unsafe_allow_html=True,
             )
-            k1, k2, k3, k4 = st.columns(4)
-            k1.metric("dV/dt Growth", f"{r.dv_dt_mm3_day:+.1f} mm³/d")
-            k2.metric("ΔE Stiffness", f"{r.delta_e_kpa:+.2f} kPa")
-            k3.metric("Δφ Phase Angle", f"{r.delta_phi_deg:+.2f}°")
-            k4.metric("Invasion Front v", f"{r.invasion_front_velocity_mm_day:+.3f} mm/d")
+            st.markdown(
+                f"""
+                <div class="kpi-grid-4">
+                  <div class="kpi-card"><div class="kpi-lbl">dV/dt Growth</div><div class="kpi-num">{r.dv_dt_mm3_day:+.1f}</div><div class="kpi-sub">mm&sup3;/day</div></div>
+                  <div class="kpi-card"><div class="kpi-lbl">&Delta;E Stiffness</div><div class="kpi-num">{r.delta_e_kpa:+.2f}</div><div class="kpi-sub">kPa vs 24h</div></div>
+                  <div class="kpi-card"><div class="kpi-lbl">&Delta;&phi; Phase Angle</div><div class="kpi-num">{r.delta_phi_deg:+.2f}&deg;</div><div class="kpi-sub">EIS delta</div></div>
+                  <div class="kpi-card"><div class="kpi-lbl">Invasion Front v</div><div class="kpi-num">{r.invasion_front_velocity_mm_day:+.3f}</div><div class="kpi-sub">mm/day</div></div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
             st.plotly_chart(_plot_patch_scan(r), use_container_width=True, key="chart_patch_scan")
 
             # Hardware Ingestion Sub-Panel (AD5940 EIS + Optical StO2 + IMU NLMS)
-            hw_c1, hw_c2, hw_c3, hw_c4 = st.columns(4)
-            hw_c1.metric("AD5940 50kHz φ", f"{hw.get('clean_phase_50khz_deg',0):.2f}°", f"Raw {hw.get('raw_phase_50khz_deg',0):.2f}°")
-            hw_c2.metric("Optical StO₂", f"{hw.get('clean_sto2_pct',75):.1f}%", f"PI {hw.get('perfusion_index_pct',3):.1f}%")
-            hw_c3.metric("IMU NLMS Rej", f"+{hw.get('motion_rejection_db',0):.1f} dB", f"{hw.get('imu_motion_g',0):.2f}g")
-            hw_c4.metric("Electrode QA", str(hw.get("contact_status", "GOOD")), f"{hw.get('contact_impedance_ohm',500):.0f} Ω")
+            st.markdown(
+                f"""
+                <div class="kpi-grid-4">
+                  <div class="kpi-card"><div class="kpi-lbl">AD5940 50kHz &phi;</div><div class="kpi-num">{hw.get('clean_phase_50khz_deg',0):.2f}&deg;</div><div class="kpi-sub">Raw {hw.get('raw_phase_50khz_deg',0):.2f}&deg;</div></div>
+                  <div class="kpi-card"><div class="kpi-lbl">Optical StO&#8322;</div><div class="kpi-num">{hw.get('clean_sto2_pct',75):.1f}%</div><div class="kpi-sub">PI {hw.get('perfusion_index_pct',3):.1f}%</div></div>
+                  <div class="kpi-card"><div class="kpi-lbl">IMU NLMS Rej</div><div class="kpi-num">+{hw.get('motion_rejection_db',0):.1f} dB</div><div class="kpi-sub">{hw.get('imu_motion_g',0):.2f}g dyn</div></div>
+                  <div class="kpi-card"><div class="kpi-lbl">Electrode QA</div><div class="kpi-num">{hw.get('contact_status','GOOD')}</div><div class="kpi-sub">{hw.get('contact_impedance_ohm',500):.0f} &Omega;</div></div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
         # Bottom Row: Panel C (Predictive Fit + Counterfactuals) + Interactive Optimizer & Hardware Controls
         col_c, col_d = st.columns([1.28, 0.92], gap="medium")
@@ -733,12 +780,18 @@ def main() -> None:
                 '<div class="panel-hdr"><span class="panel-tag">C</span>Predictive Trajectory, Biophysical Fit &amp; Adaptive Therapy Counterfactuals</div>',
                 unsafe_allow_html=True,
             )
-            p1, p2, p3, p4 = st.columns(4)
-            p1.metric("ρ Proliferation", f"{p.inferred_rho:.3f}", f"±{p.rho_std:.3f}")
-            p2.metric("D Diffusion", f"{p.inferred_D:.3f}", f"±{p.D_std:.3f}")
             f14 = p.forecast_volume_mm3[-1] if p.forecast_volume_mm3 else p.fitted_volume_mm3
-            p3.metric("14-Day Forecast", f"{f14:.1f} mm³")
-            p4.metric("Model Fit RMSE", f"{p.fit_rmse_mm3:.1f} mm³")
+            st.markdown(
+                f"""
+                <div class="kpi-grid-4">
+                  <div class="kpi-card"><div class="kpi-lbl">&rho; Proliferation</div><div class="kpi-num">{p.inferred_rho:.3f}</div><div class="kpi-sub">&plusmn;{p.rho_std:.3f} d<sup>-1</sup></div></div>
+                  <div class="kpi-card"><div class="kpi-lbl">D Diffusion</div><div class="kpi-num">{p.inferred_D:.3f}</div><div class="kpi-sub">&plusmn;{p.D_std:.3f} mm&sup2;/d</div></div>
+                  <div class="kpi-card"><div class="kpi-lbl">14-Day Forecast</div><div class="kpi-num">{f14:.1f}</div><div class="kpi-sub">mm&sup3; (QMC)</div></div>
+                  <div class="kpi-card"><div class="kpi-lbl">Model Fit RMSE</div><div class="kpi-num">{p.fit_rmse_mm3:.1f}</div><div class="kpi-sub">mm&sup3; fit</div></div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
             show_cf = st.checkbox("Overlay Counterfactual Dosing Strategies (MTD vs Adaptive vs Combo)", value=True)
             st.plotly_chart(
