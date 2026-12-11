@@ -46,7 +46,7 @@ st.markdown(
     <style>
       .block-container {
         max-width: 100% !important;
-        padding: 1.2rem 1.4rem 1.4rem 1.4rem !important;
+        padding: 3.4rem 1.4rem 1.4rem 1.4rem !important;
       }
       .stApp {
         background: radial-gradient(circle at 18% 0%, #0d1a33 0%, #060a12 60%);
@@ -75,7 +75,7 @@ st.markdown(
       }
       .kpi-grid-4 {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 7px;
         margin-bottom: 8px;
       }
@@ -482,12 +482,12 @@ def _plot_patch_scan(r: PatchReading) -> go.Figure:
         template="plotly_dark",
         paper_bgcolor="#070c17",
         plot_bgcolor="#070c17",
-        height=240,
-        margin=dict(l=40, r=14, t=48, b=34),
-        title=dict(text="64-Ch Ultrasound Elastography (0–20 mm)", y=0.96, font=dict(size=12, color="#9cb3d6")),
+        height=245,
+        margin=dict(l=40, r=14, t=34, b=52),
+        title=dict(text="64-Ch Ultrasound Elastography (0–20 mm)", font=dict(size=12, color="#9cb3d6")),
         xaxis=dict(title="Lateral Position (mm)", gridcolor="#17243d"),
         yaxis=dict(title="Stiffness (kPa)", gridcolor="#17243d"),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, font=dict(size=10)),
+        legend=dict(orientation="h", yanchor="top", y=-0.26, xanchor="left", x=0, font=dict(size=10)),
     )
     return fig
 
