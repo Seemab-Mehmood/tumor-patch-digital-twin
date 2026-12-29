@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NITOR &amp; NITOR-S — Wearable Tumor Patch Scanner | Launching April 15, 2026 in Pakistan</title>
+  <meta name="description" content="Pre-book Nitor wearable tumor patch scanner and register Pakistani oncology wards for Nitor-S clinical pilot testing. Launching April 15, 2026." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="6" stroke="#00e5ff" stroke-width="1.8" />
+            <path d="M5 15h4l2.5-6.5L15 20l2.5-5H23" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="14" cy="14" r="2" fill="#10b981" />
+          </svg>
+        </span>
+        <span class="brand-word">NITOR <small>by Wearable Oncology Twin</small></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#compare">Nitor vs Nitor-S</a>
+        <a href="#pricing">PKR / USD Pricing</a>
+        <a href="#register">Pre-Book &amp; Ward Pilot</a>
+        <a href="#social-studio">Social Media Kit</a>
+        <a href="https://tumor-patch-digital-twin.streamlit.app/" target="_blank" rel="noopener" class="nav-live-pill">
+          Live Digital Twin &#8599;
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="top">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="launch-badge">
+          <span class="pulse-dot"></span>
+          <span>OFFICIAL LAUNCH: <strong>APRIL 15, 2026</strong> &bull; PAKISTAN ONCOLOGY WARDS</span>
+        </div>
+
+        <h1>
+          Resistance Starts on <span class="grad-cyan">Day 7</span>.<br />
+          Why Wait <span class="grad-rose">12 Weeks</span> for a Scan?
+        </h1>
+
+        <p class="hero-lead">
+          Meet <strong>Nitor</strong> &mdash; the skin-conformable wearable tumor patch scanner combining
+          <strong>64-channel ultrasound elastography</strong>, <strong>AD5940 multi-frequency bio-impedance</strong>,
+          <strong>optical StO&#8322;</strong>, and a real-time <strong>25,000+ cell Predictive Digital Twin</strong>.
+          Pre-booking for <strong>Nitor</strong> is now open ahead of our <strong>Nitor-S</strong> hospital ward testing program across Pakistan.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#register" class="btn btn-primary" data-jump-tab="prebook">
+            Pre-Book Nitor &mdash; Save Up to 30%
+          </a>
+          <a href="#register" class="btn btn-secondary" data-jump-tab="nitors">
+            Register Ward for Nitor-S Testing
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <span class="stat-val mono">APRIL 15, 2026</span>
+            <span class="stat-lbl">National Launch Milestone</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-val mono">24/7 CONTINUOUS</span>
+            <span class="stat-lbl">&Delta;E, &Delta;&phi;, dV/dt &amp; StO&#8322;</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-val mono">ALL PAKISTAN WARDS</span>
+            <span class="stat-lbl">Public, PAEC, Charity &amp; Private</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live Patch Scanner Simulator Card -->
+      <div class="hero-interactive-card">
+        <div class="card-top-bar">
+          <span class="mono tag-cyan">INTERACTIVE NITOR PATCH PREVIEW</span>
+          <span class="mono muted">MOVE CURSOR / TOUCH TO SCAN TISSUE</span>
+        </div>
+
+        <div class="scanner-stage">
+          <canvas id="hero-patch-canvas" width="480" height="310"></canvas>
+          <div class="scanner-hint" id="scanner-hint">Drag across the epidermal patch to inspect lesion stiffness &amp; oxygenation</div>
+        </div>
+
+        <div class="scanner-readouts">
+          <div class="sr-box">
+            <span class="sr-lbl">DEPTH STIFFNESS (&Delta;E)</span>
+            <span class="sr-val mono cyan" id="sim-de">+14.2 kPa</span>
+          </div>
+          <div class="sr-box">
+            <span class="sr-lbl">AD5940 PHASE (&phi;)</span>
+            <span class="sr-val mono emerald" id="sim-phi">6.84&deg;</span>
+          </div>
+          <div class="sr-box">
+            <span class="sr-lbl">OPTICAL StO&#8322;</span>
+            <span class="sr-val mono violet" id="sim-sto2">61.5%</span>
+          </div>
+          <div class="sr-box">
+            <span class="sr-lbl">CLONAL ALERT</span>
+            <span class="sr-val mono amber" id="sim-alert">RIM HYPOXIA</span>
+          </div>
+        </div>
+
+        <div class="hero-demo-footer">
+          <span>Powered by our open biophysical engine (25,000+ agents, &lt;10 ms step latency)</span>
+          <a href="https://tumor-patch-digital-twin.streamlit.app/" target="_blank" rel="noopener">Open Full Twin &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nitor vs Nitor-S Comparison -->
+  <section class="section" id="compare">
+    <div class="section-head">
+      <span class="eyebrow mono">TWO-STAGE CLINICAL ROLLOUT</span>
+      <h2>Pre-Book <span class="cyan">Nitor</span> Today. Pilot <span class="violet">Nitor-S</span> in Your Ward.</h2>
+      <p>Designed specifically for high-volume Pakistani oncology departments monitoring breast, head &amp; neck, thyroid/lymph node, melanoma, and soft-tissue tumors during neoadjuvant and systemic therapy.</p>
+    </div>
+
+    <div class="compare-grid">
+      <article class="product-card featured-cyan">
+        <div class="pc-head">
+          <div>
+            <span class="pc-badge cyan">PRE-BOOKING OPEN &bull; APRIL 15, 2026</span>
+            <h3>Nitor</h3>
+            <p class="pc-sub">Flagship Wearable Tumor Patch Scanner</p>
+          </div>
+          <div class="pc-price-mini">
+            <span class="mono">From PKR 129k–185k</span>
+            <small>Early-bird pre-booking lock</small>
+          </div>
+        </div>
+        <ul class="pc-list">
+          <li><strong>64-Ch Ultrasound Elastography Patch:</strong> Real-time mechanical stiffness shift (&Delta;E in kPa) and invasion front velocity.</li>
+          <li><strong>AD5940 Multi-Frequency EIS (5–250 kHz):</strong> Cole-Cole phase angle (&Delta;&phi;) differentiating viable tumor rim from treatment-induced necrosis.</li>
+          <li><strong>Optical NIRS StO&#8322; + 3-Axis IMU NLMS:</strong> Tracks tumor hypoxia/angiogenesis while actively cancelling breathing &amp; walking motion.</li>
+          <li><strong>Adaptive Therapy Digital Twin:</strong> Live 14-day QMC forecast + MTD vs Adaptive Intermittent counterfactual optimizer.</li>
+          <li><strong>Priority Nitor-S Trade-In Credit:</strong> 100% pre-booking hardware credit transferable toward future Nitor-S ward upgrades.</li>
+        </ul>
+        <a href="#register" class="btn btn-primary full" data-jump-tab="prebook">Reserve Nitor Pre-Booking Slot</a>
+      </article>
+
+      <article class="product-card featured-violet">
+        <div class="pc-head">
+          <div>
+            <span class="pc-badge violet">HOSPITAL PILOT TESTING OPEN NOW</span>
+            <h3>Nitor-S</h3>
+            <p class="pc-sub">Ward-Scale Multi-Patient Clinical System</p>
+          </div>
+          <div class="pc-price-mini">
+            <span class="mono violet">PKR 0 Pilot Fee</span>
+            <small>For selected Pakistani oncology wards</small>
+          </div>
+        </div>
+        <ul class="pc-list">
+          <li><strong>32-Bed Oncology Ward Triage Console:</strong> Centralized nurses' station ranking patients by Resistance Divergence &sigma;-score.</li>
+          <li><strong>Deep Phased-Array Beamforming:</strong> Extended tissue depth profiling with automated daily baseline drift calibration.</li>
+          <li><strong>IRB / DRAP Clinical Validation Kit:</strong> Structured anonymized data pipeline, clinician CRF templates, and co-authorship eligibility.</li>
+          <li><strong>HL7 FHIR &amp; Hospital EMR Bridge:</strong> One-click Tumor Board PDF summary reports and longitudinal RECIST correlation.</li>
+          <li><strong>On-Site Biomedical Onboarding:</strong> Free ward training for oncologists, medical physicists, and oncology nurses across Pakistan.</li>
+        </ul>
+        <a href="#register" class="btn btn-violet full" data-jump-tab="nitors">Apply as Nitor-S Testing Hospital</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Interactive Pricing & ROI Calculator -->
+  <section class="section section-dark" id="pricing">
+    <div class="section-head">
+      <span class="eyebrow mono">PAKISTAN ONCOLOGY PRE-BOOKING RATES</span>
+      <h2>Transparent Tiered Pricing Built for Pakistani Hospitals</h2>
+      <p>Switch between PKR and USD. All pre-booking deposits are <strong>100% refundable</strong> prior to April 15, 2026 shipment, with special subsidized pricing for public, PAEC nuclear oncology, and charity cancer wards.</p>
+
+      <div class="currency-switch" role="group" aria-label="Currency selector">
+        <button type="button" class="cur-btn active" data-currency="PKR">PKR (&#8360;)</button>
+        <button type="button" class="cur-btn" data-currency="USD">USD ($)</button>
+      </div>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <span class="tier-tag">CLINICIAN / RESEARCH</span>
+        <h3>Nitor-1 Starter</h3>
+        <div class="price-row">
+          <span class="price-strike mono" data-pkr="PKR 245,000" data-usd="$875">PKR 245,000</span>
+          <span class="save-pill">SAVE 25%</span>
+        </div>
+        <div class="price-main mono" data-pkr="PKR 185,000" data-usd="$660">PKR 185,000</div>
+        <p class="deposit-note">Refundable Pre-Book Token: <strong data-pkr="PKR 25,000" data-usd="$90">PKR 25,000</strong></p>
+        <ul class="tier-feats">
+          <li>1&times; Nitor Wearable Patch Scanner Hub</li>
+          <li>10&times; Sterile Hydrogel Patch Cartridges</li>
+          <li>1-Year Digital Twin &amp; Adaptive Optimizer</li>
+          <li>USB-C + BLE 5.3 Clinical Gateway App</li>
+        </ul>
+        <button type="button" class="btn btn-outline full select-tier-btn" data-tier="Nitor-1 Starter" data-units="1">Pre-Book Starter</button>
+      </div>
+
+      <div class="price-card popular">
+        <span class="tier-tag cyan">MOST POPULAR &bull; ONCOLOGY WARDS</span>
+        <h3>Nitor-Ward 5 Pack</h3>
+        <div class="price-row">
+          <span class="price-strike mono" data-pkr="PKR 1,150,000" data-usd="$4,100">PKR 1,150,000</span>
+          <span class="save-pill emerald">SAVE 30%</span>
+        </div>
+        <div class="price-main mono" data-pkr="PKR 795,000" data-usd="$2,840">PKR 795,000</div>
+        <p class="deposit-note">Refundable Pre-Book Token: <strong data-pkr="PKR 100,000" data-usd="$360">PKR 100,000</strong></p>
+        <ul class="tier-feats">
+          <li>5&times; Nitor Scanners + 5-Bay Ward Dock</li>
+          <li>100&times; Sterile Patch Cartridges Locked Rate</li>
+          <li>Multi-Bed Ward Telemetry &amp; Alerts</li>
+          <li>Guaranteed Priority <strong>Nitor-S</strong> Testing Slot</li>
+        </ul>
+        <button type="button" class="btn btn-primary full select-tier-btn" data-tier="Nitor-Ward 5 Pack" data-units="5">Pre-Book Ward 5 Pack</button>
+      </div>
+
+      <div class="price-card hope">
+        <span class="tier-tag emerald">PUBLIC / PAEC / CHARITY SUBSIDY</span>
+        <h3>Nitor-Hope 10 Ward</h3>
+        <div class="price-row">
+          <span class="price-strike mono" data-pkr="PKR 2,250,000" data-usd="$8,035">PKR 2,250,000</span>
+          <span class="save-pill emerald">SUBSIDIZED 43%</span>
+        </div>
+        <div class="price-main mono" data-pkr="PKR 1,290,000" data-usd="$4,600">PKR 1,290,000</div>
+        <p class="deposit-note">Refundable Token: <strong data-pkr="PKR 150,000" data-usd="$535">PKR 150,000</strong> (PKR 129k / unit)</p>
+        <ul class="tier-feats">
+          <li>10&times; Nitor Scanners + 2 Ward Docks</li>
+          <li>250&times; Sterile Hydrogel Cartridges</li>
+          <li>On-Site Nursing &amp; Physics Onboarding</li>
+          <li>Free <strong>Nitor-S</strong> Multi-Center Study Kit</li>
+        </ul>
+        <button type="button" class="btn btn-emerald full select-tier-btn" data-tier="Nitor-Hope 10 Ward" data-units="10">Pre-Book Public/Charity Tier</button>
+      </div>
+
+      <div class="price-card">
+        <span class="tier-tag violet">TERTIARY / PROVINCIAL NETWORK</span>
+        <h3>Nitor Enterprise 25+</h3>
+        <div class="price-row">
+          <span class="price-strike mono" data-pkr="PKR 5,500,000" data-usd="$19,650">PKR 5,500,000</span>
+          <span class="save-pill violet">FOUNDING PARTNER</span>
+        </div>
+        <div class="price-main mono" data-pkr="PKR 2,850,000" data-usd="$10,200">PKR 2,850,000</div>
+        <p class="deposit-note">Milestone Escrow: <strong data-pkr="PKR 300,000" data-usd="$1,070">PKR 300,000</strong></p>
+        <ul class="tier-feats">
+          <li>25&times; Nitor Scanners Across Multiple Wards</li>
+          <li>750&times; Sterile Cartridges + HL7 FHIR Bridge</li>
+          <li>Dedicated Clinical AI Deployment Engineer</li>
+          <li>Founding <strong>Nitor-S</strong> Co-Investigator Status</li>
+        </ul>
+        <button type="button" class="btn btn-outline full select-tier-btn" data-tier="Nitor Enterprise 25+" data-units="25">Reserve Enterprise</button>
+      </div>
+    </div>
+
+    <!-- Interactive Hospital Procurement & Imaging Savings Calculator -->
+    <div class="calc-box">
+      <div class="calc-header">
+        <div>
+          <span class="mono tag-cyan">INTERACTIVE WARD BUDGET &amp; ROI ESTIMATOR</span>
+          <h3>Estimate Your Hospital Pre-Booking &amp; Monthly Consumable Cost</h3>
+        </div>
+        <span class="mono muted">Sterile Patch Cartridge Locked Rate: <strong class="emerald" data-pkr="PKR 1,950 / patient" data-usd="$7 / patient">PKR 1,950 / patient</strong> (vs ~PKR 45,000 repeat MRI)</span>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-controls">
+          <div class="calc-field">
+            <label for="calc-sector">Hospital Sector</label>
+            <select id="calc-sector">
+              <option value="public">Public Teaching / PAEC / Charity Oncology Ward (Subsidized)</option>
+              <option value="private">Private Tertiary Hospital / Oncology Clinic</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <div class="calc-label-row">
+              <label for="calc-units">Nitor Scanner Units</label>
+              <span id="calc-units-val" class="mono cyan">5 units</span>
+            </div>
+            <input type="range" id="calc-units" min="1" max="30" value="5" />
+          </div>
+          <div class="calc-field">
+            <div class="calc-label-row">
+              <label for="calc-patients">Active Monitored Patients / Month</label>
+              <span id="calc-patients-val" class="mono cyan">60 patients/mo</span>
+            </div>
+            <input type="range" id="calc-patients" min="10" max="250" step="5" value="60" />
+          </div>
+        </div>
+
+        <div class="calc-outputs">
+          <div class="calc-out-tile">
+            <span>LOCKED PRE-BOOKING TOTAL</span>
+            <strong class="mono cyan" id="out-total">PKR 645,000</strong>
+          </div>
+          <div class="calc-out-tile">
+            <span>REFUNDABLE TOKEN TODAY</span>
+            <strong class="mono emerald" id="out-deposit">PKR 75,000</strong>
+          </div>
+          <div class="calc-out-tile">
+            <span>EARLY-BIRD SAVINGS</span>
+            <strong class="mono violet" id="out-savings">PKR 580,000</strong>
+          </div>
+          <div class="calc-out-tile">
+            <span>EST. INTERIM SCAN COST AVOIDED / YR</span>
+            <strong class="mono amber" id="out-roi">PKR 9,720,000</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dual Interactive Registration Portal -->
+  <section class="section" id="register">
+    <div class="section-head">
+      <span class="eyebrow mono">OFFICIAL PRE-BOOKING &amp; CLINICAL SITE PORTAL</span>
+      <h2>Reserve <span class="cyan">Nitor</span> or Register Your Ward for <span class="violet">Nitor-S</span> Testing</h2>
+      <p>Instant digital reservation receipt and clinical site dossier code generated upon submission.</p>
+    </div>
+
+    <div class="reg-shell">
+      <div class="reg-tabs" role="tablist">
+        <button type="button" class="reg-tab active" data-reg-tab="prebook">
+          1. Pre-Book Nitor Hardware (April 15, 2026)
+        </button>
+        <button type="button" class="reg-tab" data-reg-tab="nitors">
+          2. Register Hospital / Ward for Nitor-S Testing
+        </button>
+      </div>
+
+      <!-- TAB 1: Pre-Book Nitor -->
+      <div class="reg-pane active" id="pane-prebook">
+        <form id="form-prebook" class="reg-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="pb-name">Full Name &amp; Title *</label>
+              <input id="pb-name" name="name" required placeholder="Dr. Ayesha Khan, Consultant Medical Oncologist" />
+            </div>
+            <div class="field">
+              <label for="pb-org">Hospital / Clinic / Institution *</label>
+              <input id="pb-org" name="organization" required placeholder="e.g., INMOL Lahore / Shaukat Khanum / AKUH" />
+            </div>
+            <div class="field">
+              <label for="pb-city">City &amp; Province *</label>
+              <select id="pb-city" name="city" required>
+                <option value="Lahore, Punjab">Lahore, Punjab</option>
+                <option value="Karachi, Sindh">Karachi, Sindh</option>
+                <option value="Islamabad / Rawalpindi">Islamabad / Rawalpindi</option>
+                <option value="Peshawar, KP">Peshawar, KP</option>
+                <option value="Multan, Punjab">Multan, Punjab</option>
+                <option value="Faisalabad, Punjab">Faisalabad, Punjab</option>
+                <option value="Quetta, Balochistan">Quetta, Balochistan</option>
+                <option value="Bahawalpur, Punjab">Bahawalpur, Punjab</option>
+                <option value="Jamshoro / Hyderabad, Sindh">Jamshoro / Hyderabad, Sindh</option>
+                <option value="Other City (Pakistan)">Other City (Pakistan)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pb-email">Official Email *</label>
+              <input id="pb-email" name="email" type="email" required placeholder="name@hospital.edu.pk" />
+            </div>
+            <div class="field">
+              <label for="pb-phone">WhatsApp / Direct Phone *</label>
+              <input id="pb-phone" name="phone" required placeholder="+92 300 0000000" />
+            </div>
+            <div class="field">
+              <label for="pb-tier">Pre-Booking Package *</label>
+              <select id="pb-tier" name="tier">
+                <option value="Nitor-1 Starter">Nitor-1 Starter (PKR 185,000)</option>
+                <option value="Nitor-Ward 5 Pack" selected>Nitor-Ward 5 Pack (PKR 795,000)</option>
+                <option value="Nitor-Hope 10 Ward">Nitor-Hope 10 Ward — Public/Charity (PKR 1,290,000)</option>
+                <option value="Nitor Enterprise 25+">Nitor Enterprise 25+ (PKR 2,850,000+)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pb-units">Requested Scanner Units *</label>
+              <input id="pb-units" name="units" type="number" min="1" max="100" value="5" required />
+            </div>
+            <div class="field">
+              <label for="pb-notes">Primary Ward Use-Case / Notes</label>
+              <input id="pb-notes" name="notes" placeholder="Neoadjuvant breast chemo monitoring, procurement timeline..." />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Lock April 15 Pre-Booking Rate</button>
+            <span class="mono muted">100% refundable deposit &bull; Priority Nitor-S upgrade credit included</span>
+          </div>
+        </form>
+        <div id="prebook-receipt" class="receipt-box hidden"></div>
+      </div>
+
+      <!-- TAB 2: Hospital / Ward Nitor-S Clinical Testing Registration -->
+      <div class="reg-pane" id="pane-nitors">
+        <form id="form-nitors" class="reg-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="ns-hospital">Hospital / Cancer Center Name *</label>
+              <input id="ns-hospital" name="hospital_name" required placeholder="e.g., NORI Islamabad / KIRAN Karachi / Mayo Oncology Ward" />
+            </div>
+            <div class="field">
+              <label for="ns-ward">Designated Oncology Ward / Department *</label>
+              <input id="ns-ward" name="ward_name" required placeholder="e.g., Medical Oncology Ward B / Breast Oncology Unit" />
+            </div>
+            <div class="field">
+              <label for="ns-category">Hospital Category *</label>
+              <select id="ns-category" name="hospital_category" required>
+                <option value="PAEC Nuclear Oncology Center">PAEC Nuclear Oncology Center</option>
+                <option value="Public / Teaching Hospital">Public / Teaching Hospital</option>
+                <option value="Trust / Charity Cancer Hospital">Trust / Charity Cancer Hospital</option>
+                <option value="Private Tertiary Hospital">Private Tertiary Hospital</option>
+                <option value="Armed Forces / CMH Oncology">Armed Forces / CMH Oncology</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ns-city">City &amp; Province *</label>
+              <select id="ns-city" name="city" required>
+                <option value="Lahore, Punjab">Lahore, Punjab</option>
+                <option value="Karachi, Sindh">Karachi, Sindh</option>
+                <option value="Islamabad / Rawalpindi">Islamabad / Rawalpindi</option>
+                <option value="Peshawar, KP">Peshawar, KP</option>
+                <option value="Multan, Punjab">Multan, Punjab</option>
+                <option value="Faisalabad, Punjab">Faisalabad, Punjab</option>
+                <option value="Quetta, Balochistan">Quetta, Balochistan</option>
+                <option value="Bahawalpur, Punjab">Bahawalpur, Punjab</option>
+                <option value="Jamshoro / Hyderabad, Sindh">Jamshoro / Hyderabad, Sindh</option>
+                <option value="Abbottabad, KP">Abbottabad, KP</option>
+                <option value="Other City (Pakistan)">Other City (Pakistan)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ns-rep">Representative Name &amp; Designation *</label>
+              <input id="ns-rep" name="representative_name" required placeholder="Prof. Dr. Tariq Mahmood, HOD Medical Oncology" />
+            </div>
+            <div class="field">
+              <label for="ns-email">Official Institutional Email *</label>
+              <input id="ns-email" name="email" type="email" required placeholder="hod.oncology@hospital.org.pk" />
+            </div>
+            <div class="field">
+              <label for="ns-phone">Direct Phone / WhatsApp *</label>
+              <input id="ns-phone" name="phone" required placeholder="+92 321 0000000" />
+            </div>
+            <div class="field">
+              <label for="ns-beds">Active Oncology Ward Beds *</label>
+              <input id="ns-beds" name="ward_beds" type="number" min="4" max="500" value="40" required />
+            </div>
+            <div class="field">
+              <label for="ns-irb">IRB / Ethics Committee Readiness *</label>
+              <select id="ns-irb" name="irb_status">
+                <option value="Institutional IRB Available">Institutional IRB / ERC Available</option>
+                <option value="Need Protocol Template & NBC Support">Need Study Protocol Template &amp; Support</option>
+                <option value="Observational Feasibility First">Start with Technical / Biomedical Demo First</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ns-focus">Primary Tumor Focus for Nitor-S Pilot *</label>
+              <select id="ns-focus" name="tumor_focus">
+                <option value="Breast Cancer (Neoadjuvant Chemo)">Breast Cancer (Neoadjuvant Chemo)</option>
+                <option value="Head & Neck / Thyroid / Cervical Nodes">Head &amp; Neck / Thyroid / Cervical Nodes</option>
+                <option value="Soft-Tissue Sarcoma / Superficial Masses">Soft-Tissue Sarcoma / Superficial Masses</option>
+                <option value="Multi-Tumor Oncology Ward Cohort">Multi-Tumor Oncology Ward Cohort</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-violet">Register Hospital for Nitor-S Ward Testing</button>
+            <span class="mono muted">Includes zero-cost pilot units, IRB protocol packet &amp; on-site physics onboarding</span>
+          </div>
+        </form>
+        <div id="nitors-receipt" class="receipt-box hidden"></div>
+      </div>
+
+      <div class="reg-footer-bar">
+        <span class="mono muted" id="lead-counter">Recorded Local Session Submissions: 0 Pre-Bookings &bull; 0 Nitor-S Hospital Sites</span>
+        <button type="button" class="btn-mini" id="btn-export-leads">Export Submissions CSV</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Social Media Campaign Studio -->
+  <section class="section section-dark" id="social-studio">
+    <div class="section-head">
+      <span class="eyebrow mono">MODERN INTERACTIVE CAMPAIGN KIT</span>
+      <h2>Visual Posters &amp; Ready-to-Publish Social Media Assets</h2>
+      <p>Designed for high engagement across Pakistani oncology circles, hospital administrators, and biomedical innovators. Click any platform tab to preview and copy captions or download high-res campaign graphics.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <figure class="asset-card">
+        <img src="assets/nitor_hero_launch_post.jpg" alt="Nitor Launch Poster — April 15, 2026" loading="lazy" />
+        <figcaption>
+          <div>
+            <strong>1. Flagship Launch Hero (1:1)</strong>
+            <span>Instagram Feed &bull; LinkedIn &bull; Facebook</span>
+          </div>
+          <a href="assets/nitor_hero_launch_post.jpg" download class="btn-mini">Download JPG</a>
+        </figcaption>
+      </figure>
+
+      <figure class="asset-card">
+        <img src="assets/nitor_clinical_infographic.jpg" alt="Why Wait 12 Weeks Clinical Infographic" loading="lazy" />
+        <figcaption>
+          <div>
+            <strong>2. "Day 7 vs Week 12" Infographic (3:4)</strong>
+            <span>LinkedIn &bull; X &bull; Instagram Feed</span>
+          </div>
+          <a href="assets/nitor_clinical_infographic.jpg" download class="btn-mini">Download JPG</a>
+        </figcaption>
+      </figure>
+
+      <figure class="asset-card">
+        <img src="assets/nitors_pakistan_ward_pilot.jpg" alt="Nitor-S Pakistan Hospital Ward Recruitment Poster" loading="lazy" />
+        <figcaption>
+          <div>
+            <strong>3. Nitor-S Hospital Pilot Call (3:4)</strong>
+            <span>Oncology HOD Outreach &bull; WhatsApp &bull; LinkedIn</span>
+          </div>
+          <a href="assets/nitors_pakistan_ward_pilot.jpg" download class="btn-mini">Download JPG</a>
+        </figcaption>
+      </figure>
+
+      <figure class="asset-card">
+        <img src="assets/nitor_reel_story_cover.jpg" alt="Nitor Vertical Story and Reel Cover" loading="lazy" />
+        <figcaption>
+          <div>
+            <strong>4. Story / Reels / TikTok Cover (9:16)</strong>
+            <span>IG Stories &bull; Reels &bull; YouTube Shorts</span>
+          </div>
+          <a href="assets/nitor_reel_story_cover.jpg" download class="btn-mini">Download JPG</a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Interactive Copy Studio -->
+    <div class="copy-studio">
+      <div class="copy-tabs" role="tablist">
+        <button type="button" class="copy-tab active" data-copy-tab="linkedin">LinkedIn Launch</button>
+        <button type="button" class="copy-tab" data-copy-tab="instagram">Instagram Carousel &amp; Reel</button>
+        <button type="button" class="copy-tab" data-copy-tab="twitter">X / Twitter Thread</button>
+        <button type="button" class="copy-tab" data-copy-tab="whatsapp">WhatsApp / FB (Pakistan Wards)</button>
+        <button type="button" class="copy-tab" data-copy-tab="email">Hospital HOD Email</button>
+      </div>
+      <div class="copy-body">
+        <pre id="social-copy-display"></pre>
+        <div class="copy-actions">
+          <button type="button" class="btn btn-primary" id="btn-copy-caption">Copy Ready-to-Post Copy</button>
+          <span class="mono emerald hidden" id="copy-toast">Copied to clipboard!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clinical Governance Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>NITOR &amp; NITOR-S &mdash; Wearable Tumor Patch Digital Twin</strong>
+        <p>Launching April 15, 2026 for Oncology Wards across Pakistan. Nitor-S clinical hospital evaluations operate under institutional IRB/ERC protocols and applicable DRAP medical device clinical investigation frameworks as an adjunct therapy-response decision support platform.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://tumor-patch-digital-twin.streamlit.app/" target="_blank" rel="noopener">Live Digital Twin</a>
+        <a href="https://github.com/Seemab-Mehmood/tumor-patch-digital-twin" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="#register">Pre-Book Now</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

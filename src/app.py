@@ -49,6 +49,8 @@ except ImportError:
 # Paths & constants
 BASE_DIR: Path = Path(__file__).resolve().parent.parent
 FRONTEND_DIR: Path = BASE_DIR / "frontend"
+LAUNCH_DIR: Path = BASE_DIR / "launch"
+LEADS_FILE: Path = LAUNCH_DIR / "submissions.jsonl"
 
 FRAME_MAGIC: bytes = b"TWIN"
 FIELD_DOWNSAMPLE_SIZE: int = 64
@@ -181,6 +183,34 @@ class CounterfactualRequest(BaseModel):
     dose_intensity: Optional[float] = Field(default=None, ge=0.35, le=1.50)
     horizon_days: Optional[float] = Field(default=None, ge=14.0, le=60.0)
     apply_mode: Optional[str] = None  # "optimal" | "custom" | "combo" | "off"
+
+
+class PrebookRequest(BaseModel):
+    """Pre-booking reservation for Nitor wearable tumor patch scanner."""
+
+    name: str
+    organization: str
+    city: str
+    email: str
+    phone: str
+    tier: str = "Nitor-Ward 5 Pack"
+    units: int = Field(default=1, ge=1, le=500)
+    notes: Optional[str] = ""
+
+
+class NitorSWardRegistrationRequest(BaseModel):
+    """Hospital / Oncology Ward Representative registration for Nitor-S clinical testing."""
+
+    hospital_name: str
+    ward_name: str
+    hospital_category: str
+    city: str
+    representative_name: str
+    email: str
+    phone: str
+    ward_beds: int = Field(default=20, ge=1, le=2000)
+    irb_status: str = "Institutional IRB Available"
+    tumor_focus: str = "Breast Cancer (Neoadjuvant Chemo)"
 
 
 class TelemetryHub:
@@ -909,6 +939,84 @@ app = FastAPI(
 
 if FRONTEND_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
+if LAUNCH_DIR.exists():
+    app.mount("/launch", StaticFiles(directory=str(LAUNCH_DIR), html=True), name="launch")
+
+
+_leads_lock = threading.Lock()
+
+
+def _append_lead_record(record: Dict[str, Any]) -> None:
+    """Persist Nitor pre-bookings and Nitor-S ward registrations to JSONL cleanly."""
+    with _leads_lock:
+        LAUNCH_DIR.mkdir(parents=True, exist_ok=True)
+        with LEADS_FILE.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+@app.post("/api/prebook")
+async def api_prebook(request: PrebookRequest) -> Dict[str, Any]:
+    """Record a Nitor pre-booking reservation ahead of the April 15, 2026 launch."""
+    ref_id = f"NTR-2026-{int(time.time() * 1000) % 10000:04d}"
+    record: Dict[str, Any] = {
+        "kind": "PREBOOK_NITOR",
+        "reference_id": ref_id,
+        "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "name": request.name.strip(),
+        "organization": request.organization.strip(),
+        "city": request.city.strip(),
+        "email": request.email.strip(),
+        "phone": request.phone.strip(),
+        "tier": request.tier.strip(),
+        "units": int(request.units),
+        "notes": (request.notes or "").strip(),
+    }
+    _append_lead_record(record)
+    return {"status": "ok", "reference_id": ref_id, "record": record}
+
+
+@app.post("/api/register-nitors")
+async def api_register_nitors(request: NitorSWardRegistrationRequest) -> Dict[str, Any]:
+    """Register a Pakistani hospital/oncology ward representative for Nitor-S clinical testing."""
+    ref_id = f"NTRS-PK-{int(time.time() * 1000) % 10000:04d}"
+    record: Dict[str, Any] = {
+        "kind": "NITORS_WARD_PILOT",
+        "reference_id": ref_id,
+        "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "hospital_name": request.hospital_name.strip(),
+        "ward_name": request.ward_name.strip(),
+        "hospital_category": request.hospital_category.strip(),
+        "city": request.city.strip(),
+        "representative_name": request.representative_name.strip(),
+        "email": request.email.strip(),
+        "phone": request.phone.strip(),
+        "ward_beds": int(request.ward_beds),
+        "irb_status": request.irb_status.strip(),
+        "tumor_focus": request.tumor_focus.strip(),
+    }
+    _append_lead_record(record)
+    return {"status": "ok", "reference_id": ref_id, "record": record}
+
+
+@app.get("/api/leads/summary")
+async def api_leads_summary() -> Dict[str, Any]:
+    """Return aggregate counts of recorded Nitor pre-bookings and Nitor-S hospital sites."""
+    prebooks = 0
+    wards = 0
+    if LEADS_FILE.exists():
+        with _leads_lock:
+            for line in LEADS_FILE.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                try:
+                    item = json.loads(line)
+                    if item.get("kind") == "PREBOOK_NITOR":
+                        prebooks += 1
+                    elif item.get("kind") == "NITORS_WARD_PILOT":
+                        wards += 1
+                except json.JSONDecodeError:
+                    pass
+    return {"status": "ok", "prebookings": prebooks, "nitors_wards": wards}
 
 
 @app.get("/", include_in_schema=False)
