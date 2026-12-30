@@ -174,12 +174,12 @@
     </div>
   </section>
 
-  <!-- Interactive Pricing & ROI Calculator -->
+  <!-- Interactive 3-Level Pricing & Modular Add-On Configurator -->
   <section class="section section-dark" id="pricing">
     <div class="section-head">
-      <span class="eyebrow mono">PAKISTAN ONCOLOGY PRE-BOOKING RATES</span>
-      <h2>Transparent Tiered Pricing Built for Pakistani Hospitals</h2>
-      <p>Switch between PKR and USD. All pre-booking deposits are <strong>100% refundable</strong> prior to April 15, 2026 shipment, with special subsidized pricing for public, PAEC nuclear oncology, and charity cancer wards.</p>
+      <span class="eyebrow mono">3-LEVEL PAKISTAN PRE-BOOKING ARCHITECTURE</span>
+      <h2>Individual (1 Piece + Add-Ons), Hospital Ward &amp; Enterprise Tiers</h2>
+      <p>Start with a single customizable <strong>Nitor Solo</strong> scanner with modular sub-items, scale across an entire oncology ward (including subsidized public/PAEC/charity &amp; zero-CapEx placement), or deploy enterprise-wide. All pre-booking tokens are <strong>100% refundable</strong> before April 15, 2026.</p>
 
       <div class="currency-switch" role="group" aria-label="Currency selector">
         <button type="button" class="cur-btn active" data-currency="PKR">PKR (&#8360;)</button>
@@ -187,131 +187,150 @@
       </div>
     </div>
 
-    <div class="pricing-grid">
-      <div class="price-card">
-        <span class="tier-tag">CLINICIAN / RESEARCH</span>
-        <h3>Nitor-1 Starter</h3>
+    <div class="pricing-grid three-col">
+      <!-- LEVEL 1: INDIVIDUAL (1 PIECE ONLY + ADD-ONS) -->
+      <div class="price-card individual-card">
+        <span class="tier-tag cyan">LEVEL 1 &bull; INDIVIDUAL (1 PIECE ONLY)</span>
+        <h3>Nitor Solo + Add-Ons</h3>
         <div class="price-row">
           <span class="price-strike mono" data-pkr="PKR 245,000" data-usd="$875">PKR 245,000</span>
           <span class="save-pill">SAVE 25%</span>
         </div>
         <div class="price-main mono" data-pkr="PKR 185,000" data-usd="$660">PKR 185,000</div>
-        <p class="deposit-note">Refundable Pre-Book Token: <strong data-pkr="PKR 25,000" data-usd="$90">PKR 25,000</strong></p>
+        <p class="deposit-note">Base 1-Piece Lock &bull; Token: <strong data-pkr="PKR 22,200" data-usd="$79">PKR 22,200</strong></p>
         <ul class="tier-feats">
-          <li>1&times; Nitor Wearable Patch Scanner Hub</li>
-          <li>10&times; Sterile Hydrogel Patch Cartridges</li>
-          <li>1-Year Digital Twin &amp; Adaptive Optimizer</li>
-          <li>USB-C + BLE 5.3 Clinical Gateway App</li>
+          <li><strong>Strictly 1&times; Nitor Core Scanner</strong> (AD5940 EIS + BLE 5.3 + USB-C)</li>
+          <li>10&times; Sterile Hydrogel Patch Cartridges included</li>
+          <li>1-Year Digital Twin &amp; Adaptive Optimizer App</li>
+          <li><strong>Modular Sub-Items:</strong> Add Optical StO&#8322;, Ultrasound Probe Head, IMU Clip, Extra Patch Packs &amp; Warranty below</li>
         </ul>
-        <button type="button" class="btn btn-outline full select-tier-btn" data-tier="Nitor-1 Starter" data-units="1">Pre-Book Starter</button>
+        <button type="button" class="btn btn-outline full select-level-btn" data-level="individual">Configure Individual 1-Piece</button>
       </div>
 
+      <!-- LEVEL 2: HOSPITAL WARD -->
       <div class="price-card popular">
-        <span class="tier-tag cyan">MOST POPULAR &bull; ONCOLOGY WARDS</span>
-        <h3>Nitor-Ward 5 Pack</h3>
+        <span class="tier-tag emerald">LEVEL 2 &bull; HOSPITAL ONCOLOGY WARDS</span>
+        <h3>Nitor Hospital Ward</h3>
         <div class="price-row">
           <span class="price-strike mono" data-pkr="PKR 1,150,000" data-usd="$4,100">PKR 1,150,000</span>
-          <span class="save-pill emerald">SAVE 30%</span>
+          <span class="save-pill emerald">SAVE 30–43%</span>
         </div>
-        <div class="price-main mono" data-pkr="PKR 795,000" data-usd="$2,840">PKR 795,000</div>
-        <p class="deposit-note">Refundable Pre-Book Token: <strong data-pkr="PKR 100,000" data-usd="$360">PKR 100,000</strong></p>
+        <div class="price-main mono" data-pkr="From PKR 795,000" data-usd="From $2,840">From PKR 795,000</div>
+        <p class="deposit-note">5–20 Units &bull; Public/PAEC/Charity Subsidy: <strong data-pkr="PKR 129k/unit" data-usd="$460/unit">PKR 129k/unit</strong></p>
         <ul class="tier-feats">
-          <li>5&times; Nitor Scanners + 5-Bay Ward Dock</li>
-          <li>100&times; Sterile Patch Cartridges Locked Rate</li>
-          <li>Multi-Bed Ward Telemetry &amp; Alerts</li>
-          <li>Guaranteed Priority <strong>Nitor-S</strong> Testing Slot</li>
+          <li>5 to 20&times; Nitor Scanners + Multi-Bay Ward Charging Dock</li>
+          <li>100–250&times; Sterile Patch Cartridges (Locked PKR 1,950 rate)</li>
+          <li>Multi-Bed Ward Triage Console &amp; Resistance Divergence Alerts</li>
+          <li><strong>Optional PKR 0-CapEx Placement</strong> (pay monthly consumables only)</li>
+          <li>Guaranteed Priority <strong>Nitor-S</strong> Clinical Pilot Seat</li>
         </ul>
-        <button type="button" class="btn btn-primary full select-tier-btn" data-tier="Nitor-Ward 5 Pack" data-units="5">Pre-Book Ward 5 Pack</button>
+        <button type="button" class="btn btn-primary full select-level-btn" data-level="hospital">Configure Hospital Ward</button>
       </div>
 
-      <div class="price-card hope">
-        <span class="tier-tag emerald">PUBLIC / PAEC / CHARITY SUBSIDY</span>
-        <h3>Nitor-Hope 10 Ward</h3>
-        <div class="price-row">
-          <span class="price-strike mono" data-pkr="PKR 2,250,000" data-usd="$8,035">PKR 2,250,000</span>
-          <span class="save-pill emerald">SUBSIDIZED 43%</span>
-        </div>
-        <div class="price-main mono" data-pkr="PKR 1,290,000" data-usd="$4,600">PKR 1,290,000</div>
-        <p class="deposit-note">Refundable Token: <strong data-pkr="PKR 150,000" data-usd="$535">PKR 150,000</strong> (PKR 129k / unit)</p>
-        <ul class="tier-feats">
-          <li>10&times; Nitor Scanners + 2 Ward Docks</li>
-          <li>250&times; Sterile Hydrogel Cartridges</li>
-          <li>On-Site Nursing &amp; Physics Onboarding</li>
-          <li>Free <strong>Nitor-S</strong> Multi-Center Study Kit</li>
-        </ul>
-        <button type="button" class="btn btn-emerald full select-tier-btn" data-tier="Nitor-Hope 10 Ward" data-units="10">Pre-Book Public/Charity Tier</button>
-      </div>
-
-      <div class="price-card">
-        <span class="tier-tag violet">TERTIARY / PROVINCIAL NETWORK</span>
+      <!-- LEVEL 3: ENTERPRISE NETWORK -->
+      <div class="price-card enterprise-card">
+        <span class="tier-tag violet">LEVEL 3 &bull; ENTERPRISE &amp; PROVINCIAL NETWORKS</span>
         <h3>Nitor Enterprise 25+</h3>
         <div class="price-row">
           <span class="price-strike mono" data-pkr="PKR 5,500,000" data-usd="$19,650">PKR 5,500,000</span>
           <span class="save-pill violet">FOUNDING PARTNER</span>
         </div>
-        <div class="price-main mono" data-pkr="PKR 2,850,000" data-usd="$10,200">PKR 2,850,000</div>
-        <p class="deposit-note">Milestone Escrow: <strong data-pkr="PKR 300,000" data-usd="$1,070">PKR 300,000</strong></p>
+        <div class="price-main mono" data-pkr="From PKR 2,850,000" data-usd="From $10,200">From PKR 2,850,000</div>
+        <p class="deposit-note">25–100+ Units &bull; Bulk Tender Cartridges: <strong data-pkr="PKR 1,450/patch" data-usd="$5.20/patch">PKR 1,450/patch</strong></p>
         <ul class="tier-feats">
-          <li>25&times; Nitor Scanners Across Multiple Wards</li>
-          <li>750&times; Sterile Cartridges + HL7 FHIR Bridge</li>
-          <li>Dedicated Clinical AI Deployment Engineer</li>
-          <li>Founding <strong>Nitor-S</strong> Co-Investigator Status</li>
+          <li>25+ Nitor Scanners across Multi-Campus Oncology Departments</li>
+          <li>750+ Sterile Cartridges + On-Premises / HL7 FHIR EMR Bridge</li>
+          <li>Dedicated Clinical AI Deployment Engineer &amp; 24/7 SLA</li>
+          <li>National Multi-Center IRB Co-Authorship &amp; <strong>Nitor-S</strong> Fleet Priority</li>
         </ul>
-        <button type="button" class="btn btn-outline full select-tier-btn" data-tier="Nitor Enterprise 25+" data-units="25">Reserve Enterprise</button>
+        <button type="button" class="btn btn-violet full select-level-btn" data-level="enterprise">Configure Enterprise Fleet</button>
       </div>
     </div>
 
-    <!-- Interactive Hospital Procurement & Imaging Savings Calculator -->
-    <div class="calc-box">
+    <!-- Interactive Modular Add-On & Ward ROI Configurator -->
+    <div class="calc-box" id="configurator">
       <div class="calc-header">
         <div>
-          <span class="mono tag-cyan">INTERACTIVE WARD BUDGET &amp; ROI ESTIMATOR</span>
-          <h3>Estimate Your Hospital Pre-Booking &amp; Monthly Consumable Cost</h3>
+          <span class="mono tag-cyan">LIVE PACKAGE &amp; SUB-ITEM CONFIGURATOR</span>
+          <h3 id="cfg-title">Configure Individual Nitor Solo (1 Piece) + Optional Sub-Items</h3>
         </div>
-        <span class="mono muted">Sterile Patch Cartridge Locked Rate: <strong class="emerald" data-pkr="PKR 1,950 / patient" data-usd="$7 / patient">PKR 1,950 / patient</strong> (vs ~PKR 45,000 repeat MRI)</span>
+        <div class="level-switcher" role="tablist" aria-label="Booking Level">
+          <button type="button" class="lvl-btn active" data-cfg-level="individual">Individual (1 Pc)</button>
+          <button type="button" class="lvl-btn" data-cfg-level="hospital">Hospital Ward</button>
+          <button type="button" class="lvl-btn" data-cfg-level="enterprise">Enterprise 25+</button>
+        </div>
       </div>
+
       <div class="calc-grid">
         <div class="calc-controls">
-          <div class="calc-field">
-            <label for="calc-sector">Hospital Sector</label>
-            <select id="calc-sector">
-              <option value="public">Public Teaching / PAEC / Charity Oncology Ward (Subsidized)</option>
-              <option value="private">Private Tertiary Hospital / Oncology Clinic</option>
-            </select>
+          <!-- Level-specific quantity / sector controls -->
+          <div id="cfg-individual-banner" class="solo-lock-note">
+            <strong>Single-Unit Lock Active:</strong> Individual pre-booking is limited to <strong>1 piece</strong> per clinician/researcher. Customize with modular sensor, cartridge, and software add-ons below.
           </div>
-          <div class="calc-field">
-            <div class="calc-label-row">
-              <label for="calc-units">Nitor Scanner Units</label>
-              <span id="calc-units-val" class="mono cyan">5 units</span>
+
+          <div id="cfg-hospital-controls" class="hidden">
+            <div class="calc-field">
+              <label for="calc-sector">Hospital Sector &amp; Procurement Model</label>
+              <select id="calc-sector">
+                <option value="public">Public Teaching / PAEC / Charity Ward (Subsidized Pre-Book — PKR 129k/unit)</option>
+                <option value="private">Private Tertiary Hospital (Ward Pre-Book — PKR 159k/unit)</option>
+                <option value="zero_capex">Zero-CapEx Placement (PKR 0 Upfront Hardware + Monthly Patch Subscription)</option>
+              </select>
             </div>
-            <input type="range" id="calc-units" min="1" max="30" value="5" />
+            <div class="calc-field" style="margin-top:10px;">
+              <div class="calc-label-row">
+                <label for="calc-units">Hospital Ward Units (5–20)</label>
+                <span id="calc-units-val" class="mono cyan">5 units</span>
+              </div>
+              <input type="range" id="calc-units" min="5" max="20" value="5" />
+            </div>
           </div>
-          <div class="calc-field">
-            <div class="calc-label-row">
-              <label for="calc-patients">Active Monitored Patients / Month</label>
-              <span id="calc-patients-val" class="mono cyan">60 patients/mo</span>
+
+          <div id="cfg-enterprise-controls" class="hidden">
+            <div class="calc-field">
+              <div class="calc-label-row">
+                <label for="calc-ent-units">Enterprise Multi-Hospital Fleet (25–100 Units)</label>
+                <span id="calc-ent-units-val" class="mono violet">25 units</span>
+              </div>
+              <input type="range" id="calc-ent-units" min="25" max="100" step="5" value="25" />
             </div>
-            <input type="range" id="calc-patients" min="10" max="250" step="5" value="60" />
+          </div>
+
+          <!-- Dynamic Modular Sub-Items / Add-Ons Checklist -->
+          <div class="addons-section">
+            <span class="addons-heading mono">SELECT MODULAR SUB-ITEMS &amp; ADD-ONS</span>
+            <div id="addons-checklist" class="addons-grid"></div>
           </div>
         </div>
 
-        <div class="calc-outputs">
-          <div class="calc-out-tile">
-            <span>LOCKED PRE-BOOKING TOTAL</span>
-            <strong class="mono cyan" id="out-total">PKR 645,000</strong>
+        <!-- Live Quote & One-Click Transfer to Pre-Booking Form -->
+        <div class="quote-panel">
+          <div class="calc-outputs">
+            <div class="calc-out-tile">
+              <span>BASE HARDWARE PACKAGE</span>
+              <strong class="mono" id="out-base">PKR 185,000</strong>
+            </div>
+            <div class="calc-out-tile">
+              <span>SELECTED ADD-ONS</span>
+              <strong class="mono violet" id="out-addons">PKR 0</strong>
+            </div>
+            <div class="calc-out-tile highlight-tile">
+              <span id="out-total-lbl">LOCKED PRE-BOOKING TOTAL</span>
+              <strong class="mono cyan" id="out-total">PKR 185,000</strong>
+            </div>
+            <div class="calc-out-tile">
+              <span id="out-deposit-lbl">REFUNDABLE TOKEN TODAY (12%)</span>
+              <strong class="mono emerald" id="out-deposit">PKR 22,200</strong>
+            </div>
           </div>
-          <div class="calc-out-tile">
-            <span>REFUNDABLE TOKEN TODAY</span>
-            <strong class="mono emerald" id="out-deposit">PKR 75,000</strong>
+
+          <div class="quote-meta" id="quote-per-scan-note">
+            Effective per-scan cost with sterile cartridges: <strong>~PKR 180–280 / daily scan</strong> (vs PKR 35,000–55,000 repeat MRI).
           </div>
-          <div class="calc-out-tile">
-            <span>EARLY-BIRD SAVINGS</span>
-            <strong class="mono violet" id="out-savings">PKR 580,000</strong>
-          </div>
-          <div class="calc-out-tile">
-            <span>EST. INTERIM SCAN COST AVOIDED / YR</span>
-            <strong class="mono amber" id="out-roi">PKR 9,720,000</strong>
-          </div>
+
+          <button type="button" class="btn btn-primary full" id="btn-carry-config">
+            Proceed to Pre-Book with This Configuration &rarr;
+          </button>
         </div>
       </div>
     </div>
@@ -371,21 +390,26 @@
               <input id="pb-phone" name="phone" required placeholder="+92 300 0000000" />
             </div>
             <div class="field">
-              <label for="pb-tier">Pre-Booking Package *</label>
+              <label for="pb-tier">Booking Level &amp; Package *</label>
               <select id="pb-tier" name="tier">
-                <option value="Nitor-1 Starter">Nitor-1 Starter (PKR 185,000)</option>
-                <option value="Nitor-Ward 5 Pack" selected>Nitor-Ward 5 Pack (PKR 795,000)</option>
-                <option value="Nitor-Hope 10 Ward">Nitor-Hope 10 Ward — Public/Charity (PKR 1,290,000)</option>
-                <option value="Nitor Enterprise 25+">Nitor Enterprise 25+ (PKR 2,850,000+)</option>
+                <option value="Nitor Solo (Individual — 1 Piece)" data-level="individual" selected>Individual: Nitor Solo — 1 Piece Only (+ Add-Ons)</option>
+                <option value="Nitor Hospital Ward (Subsidized Public/PAEC/Charity)" data-level="hospital">Hospital Ward: Public / PAEC / Charity (5–20 Units)</option>
+                <option value="Nitor Hospital Ward (Private Oncology)" data-level="hospital">Hospital Ward: Private Oncology (5–20 Units)</option>
+                <option value="Nitor Hospital Ward (Zero-CapEx Placement)" data-level="hospital">Hospital Ward: Zero-CapEx Monthly Cartridge Placement</option>
+                <option value="Nitor Enterprise Network (25+ Units)" data-level="enterprise">Enterprise: Multi-Hospital / Provincial Fleet (25+ Units)</option>
               </select>
             </div>
             <div class="field">
-              <label for="pb-units">Requested Scanner Units *</label>
-              <input id="pb-units" name="units" type="number" min="1" max="100" value="5" required />
+              <label for="pb-units">Scanner Units * <small id="pb-units-hint" class="muted">(Locked to 1 piece for Individual)</small></label>
+              <input id="pb-units" name="units" type="number" min="1" max="200" value="1" readonly required />
             </div>
-            <div class="field">
-              <label for="pb-notes">Primary Ward Use-Case / Notes</label>
-              <input id="pb-notes" name="notes" placeholder="Neoadjuvant breast chemo monitoring, procurement timeline..." />
+            <div class="field field-span-2">
+              <label for="pb-addons-summary">Configured Sub-Items / Add-Ons (Synced from Configurator Above)</label>
+              <input id="pb-addons-summary" name="addons_summary" readonly value="Base Unit Only (Use Configurator above to select sub-items/add-ons)" />
+            </div>
+            <div class="field field-span-2">
+              <label for="pb-notes">Primary Clinical Use-Case / Procurement Notes</label>
+              <input id="pb-notes" name="notes" placeholder="Neoadjuvant breast chemo monitoring, custom add-ons, procurement timeline..." />
             </div>
           </div>
 

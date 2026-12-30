@@ -186,15 +186,20 @@ class CounterfactualRequest(BaseModel):
 
 
 class PrebookRequest(BaseModel):
-    """Pre-booking reservation for Nitor wearable tumor patch scanner."""
+    """Pre-booking reservation for Nitor wearable tumor patch scanner (Individual, Hospital, Enterprise)."""
 
     name: str
     organization: str
     city: str
     email: str
     phone: str
-    tier: str = "Nitor-Ward 5 Pack"
+    booking_level: str = "individual"  # individual | hospital | enterprise
+    tier: str = "Nitor Solo (Individual — 1 Piece)"
+    payment_model: str = "prebook"  # prebook | zero_capex
     units: int = Field(default=1, ge=1, le=500)
+    addons: List[str] = Field(default_factory=list)
+    estimated_total_pkr: Optional[int] = None
+    refundable_token_pkr: Optional[int] = None
     notes: Optional[str] = ""
 
 
@@ -957,18 +962,25 @@ def _append_lead_record(record: Dict[str, Any]) -> None:
 @app.post("/api/prebook")
 async def api_prebook(request: PrebookRequest) -> Dict[str, Any]:
     """Record a Nitor pre-booking reservation ahead of the April 15, 2026 launch."""
+    level = request.booking_level.strip().lower()
+    units = 1 if level == "individual" else int(request.units)
     ref_id = f"NTR-2026-{int(time.time() * 1000) % 10000:04d}"
     record: Dict[str, Any] = {
         "kind": "PREBOOK_NITOR",
         "reference_id": ref_id,
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "booking_level": level,
         "name": request.name.strip(),
         "organization": request.organization.strip(),
         "city": request.city.strip(),
         "email": request.email.strip(),
         "phone": request.phone.strip(),
         "tier": request.tier.strip(),
-        "units": int(request.units),
+        "payment_model": request.payment_model.strip().lower(),
+        "units": units,
+        "addons": [str(a).strip() for a in request.addons if str(a).strip()],
+        "estimated_total_pkr": request.estimated_total_pkr,
+        "refundable_token_pkr": request.refundable_token_pkr,
         "notes": (request.notes or "").strip(),
     }
     _append_lead_record(record)

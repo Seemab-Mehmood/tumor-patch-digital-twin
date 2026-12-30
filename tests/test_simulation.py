@@ -958,3 +958,67 @@ def test_streamlit_session_twin_smoke() -> None:
     assert hw["source_mode"] == "EXTERNAL_HARDWARE"
     assert len(twin.last_wire_hex) == 2 * BLE_PACKET_SIZE  # 80 bytes = 160 hex chars
 
+
+# ---------------------------------------------------------------------------
+# 13. Launch Portal: 3-Level Pre-Booking (Individual 1-Pc Lock) & Nitor-S Ward API
+# ---------------------------------------------------------------------------
+def test_launch_portal_three_level_prebook_and_nitors_registration() -> None:
+    """Verify /launch/ serves HTML, Individual locks to 1 piece + addons, and Nitor-S registers cleanly."""
+    from src.app import LEADS_FILE
+
+    existed_before = LEADS_FILE.exists()
+    prior_content = LEADS_FILE.read_text(encoding="utf-8") if existed_before else None
+
+    try:
+        with TestClient(app) as client:
+            r_page = client.get("/launch/")
+            assert r_page.status_code == 200
+            assert "Nitor Solo + Add-Ons" in r_page.text
+
+            # Individual level strictly enforces 1 piece even if units > 1 is passed
+            r_ind = client.post(
+                "/api/prebook",
+                json={
+                    "name": "Dr. Solo Clinician",
+                    "organization": "Lahore Breast Clinic",
+                    "city": "Lahore, Punjab",
+                    "email": "solo@clinic.pk",
+                    "phone": "+92 300 1112223",
+                    "booking_level": "individual",
+                    "tier": "Nitor Solo (Individual — 1 Piece)",
+                    "units": 4,
+                    "addons": ["Optical NIRS StO2 Sensor Module", "+25 Sterile Patch Cartridges"],
+                    "estimated_total_pkr": 257750,
+                    "refundable_token_pkr": 30930,
+                },
+            )
+            assert r_ind.status_code == 200
+            rec = r_ind.json()["record"]
+            assert rec["units"] == 1
+            assert rec["booking_level"] == "individual"
+            assert len(rec["addons"]) == 2
+            assert r_ind.json()["reference_id"].startswith("NTR-2026-")
+
+            # Hospital Nitor-S clinical ward registration
+            r_hosp = client.post(
+                "/api/register-nitors",
+                json={
+                    "hospital_name": "INMOL Oncology",
+                    "ward_name": "Ward A",
+                    "hospital_category": "PAEC Nuclear Oncology Center",
+                    "city": "Lahore, Punjab",
+                    "representative_name": "Prof. Test",
+                    "email": "hod@inmol.org.pk",
+                    "phone": "+92 300 9998887",
+                    "ward_beds": 60,
+                },
+            )
+            assert r_hosp.status_code == 200
+            assert r_hosp.json()["reference_id"].startswith("NTRS-PK-")
+    finally:
+        if existed_before and prior_content is not None:
+            LEADS_FILE.write_text(prior_content, encoding="utf-8")
+        elif LEADS_FILE.exists():
+            LEADS_FILE.unlink()
+
+
