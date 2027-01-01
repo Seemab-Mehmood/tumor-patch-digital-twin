@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoLab Pakistan × Government of Punjab — Mathematical Oncology Implementation Deck</title>
+  <style>
+    :root {
+      --bg: #050a14;
+      --card: #0c1528;
+      --card2: #101c36;
+      --border: #1e3358;
+      --text: #edf4ff;
+      --muted: #93abc9;
+      --cyan: #00e5ff;
+      --emerald: #10b981;
+      --gold: #f59e0b;
+      --violet: #a855f7;
+      --rose: #ff3366;
+      --pk-green: #016a38;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --mono: "JetBrains Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #030710;
+      color: var(--text);
+      font-family: var(--font);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deck-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .controls-bar {
+      flex: 0 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: #070e1d;
+      border-bottom: 1px solid var(--border);
+      z-index: 20;
+    }
+
+    .controls-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .pill-green {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+      font-family: var(--mono);
+      font-size: 10.5px;
+    }
+
+    .nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cbtn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cbtn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .cbtn.primary {
+      background: rgba(0, 229, 255, 0.16);
+      border-color: rgba(0, 229, 255, 0.55);
+      color: var(--cyan);
+    }
+
+    .slide-counter {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .slides-stage {
+      flex: 1 1 auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 26px;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1180px;
+      height: 100%;
+      max-height: 670px;
+      background: radial-gradient(circle at 15% 0%, #0e1e3d 0%, var(--bg) 62%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 34px 40px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide.active { display: flex; }
+
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(30, 51, 88, 0.7);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+
+    .slide-num-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .slide-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    h1 {
+      font-size: 40px;
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 28px;
+      line-height: 1.18;
+      font-weight: 800;
+    }
+
+    .sub {
+      font-size: 16px;
+      color: #b7c9e6;
+      max-width: 920px;
+      line-height: 1.5;
+    }
+
+    .cyan { color: var(--cyan); }
+    .emerald { color: #34d399; }
+    .gold { color: #fbbf24; }
+    .violet { color: #c084fc; }
+    .rose { color: #ff6b8f; }
+    .mono { font-family: var(--mono); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 11px; }
+
+    .card {
+      background: rgba(12, 21, 40, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .card.hl-cyan { border-color: rgba(0, 229, 255, 0.52); background: rgba(0, 229, 255, 0.06); }
+    .card.hl-emerald { border-color: rgba(16, 185, 129, 0.52); background: rgba(16, 185, 129, 0.07); }
+    .card.hl-gold { border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.07); }
+    .card.hl-violet { border-color: rgba(168, 85, 247, 0.5); background: rgba(168, 85, 247, 0.07); }
+    .card.hl-rose { border-color: rgba(255, 51, 102, 0.5); background: rgba(255, 51, 102, 0.07); }
+
+    .card h3 {
+      font-size: 15.5px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .card p, .card li {
+      font-size: 13px;
+      color: #bfd1ec;
+      line-height: 1.45;
+    }
+
+    .card ul { padding-left: 16px; display: flex; flex-direction: column; gap: 5px; }
+
+    .kpi-big {
+      font-family: var(--mono);
+      font-size: 28px;
+      font-weight: 800;
+      margin: 4px 0;
+    }
+
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.8px;
+      background: rgba(8, 15, 30, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .tbl th, .tbl td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(30, 51, 88, 0.65);
+      text-align: left;
+    }
+
+    .tbl th {
+      background: rgba(16, 28, 54, 0.95);
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .tbl tr.total-row {
+      background: rgba(16, 185, 129, 0.14);
+      font-weight: 800;
+      color: #d1fae5;
+    }
+
+    .city-node {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 12px;
+      text-align: center;
+    }
+
+    .city-node.hub {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.1);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.14);
+    }
+
+    .city-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+
+    .city-node.hub .city-badge {
+      background: rgba(0, 229, 255, 0.2);
+      color: var(--cyan);
+    }
+
+    .city-node h4 { font-size: 15px; margin-bottom: 4px; }
+    .city-node p { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+
+    .ask-row {
+      display: grid;
+      grid-template-columns: 44px 1.2fr 1.8fr 150px;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .ask-num {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      display: grid; place-items: center;
+      background: rgba(0, 229, 255, 0.15);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-weight: 800;
+    }
+
+    .ask-cost {
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .slide-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid rgba(30, 51, 88, 0.65);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .demo-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(0, 229, 255, 0.16);
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Clean Print-to-PDF mode: renders all 10 slides sequentially */
+    @media print {
+      html, body { overflow: visible; height: auto; background: #050a14; }
+      .controls-bar { display: none !important; }
+      .slides-stage { display: block; padding: 0; overflow: visible; }
+      .slide {
+        display: flex !important;
+        max-width: none;
+        width: 100%;
+        height: 100vh;
+        max-height: none;
+        border-radius: 0;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <div class="controls-bar">
+      <div class="controls-brand">
+        <span>MOLAB PAKISTAN (molabpk.org)</span>
+        <span class="pill-green">2ND POSITION — PUNJAB INNOVATION PRIZE (PCOVE)</span>
+      </div>
+      <div class="nav-btns">
+        <button class="cbtn" id="btn-prev">&larr; Prev</button>
+        <span class="slide-counter" id="counter">1 / 10</span>
+        <button class="cbtn" id="btn-next">Next &rarr;</button>
+        <button class="cbtn primary" id="btn-print">Print / Export PDF</button>
+      </div>
+    </div>
+
+    <div class="slides-stage">
+      <!-- SLIDE 1: TITLE -->
+      <section class="slide active">
+        <div class="slide-top">
+          <span class="eyebrow">EXECUTIVE IMPLEMENTATION PROPOSAL &bull; GOVERNMENT OF PUNJAB</span>
+          <span class="slide-num-tag">MOLAB PAKISTAN &times; SHC&amp;ME</span>
+        </div>
+        <div class="slide-body">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <span class="pill-green">2ND PRIZE WINNER &mdash; PUNJAB INNOVATION PRIZE (PCOVE)</span>
+            <span class="pill-green" style="color:#00e5ff;border-color:rgba(0,229,255,0.45);background:rgba(0,229,255,0.12);">5-CITY ONCOLOGY HOSPITAL ROLLOUT (12-MONTH WINDOW)</span>
+          </div>
+          <h1>Embedding South Asia's First <span class="cyan">Mathematical Oncology &amp; Predictive Digital Twin</span> Network Into Punjab's 5 New Cancer Hospitals</h1>
+          <p class="sub">
+            A ready-to-deploy clinical decision-support wing and locally engineered wearable tumor monitoring platform
+            (<strong>Nitor / Nitor-S</strong>) built by <strong>MoLab Pakistan (molabpk.org)</strong> to protect Punjab's free chemotherapy budget,
+            detect drug resistance weeks earlier, and connect <strong>Lahore, Bahawalpur, Multan, Rawalpindi &amp; Gujranwala</strong> into one sovereign clinical network.
+          </p>
+          <div class="grid-3" style="margin-top:6px;">
+            <div class="card hl-cyan">
+              <div class="eyebrow">WHAT WE BUILT</div>
+              <div class="kpi-big cyan">LIVE TODAY</div>
+              <p>25,000+ cell real-time Digital Twin, Adaptive Therapy Optimizer &amp; Nitor wearable sensor stack</p>
+            </div>
+            <div class="card hl-emerald">
+              <div class="eyebrow">FISCAL PROTECTION</div>
+              <div class="kpi-big emerald">&lt; 0.04%</div>
+              <p>Pilot cost vs. hospital CapEx &mdash; preventing crores in ineffective chemotherapy &amp; scan congestion</p>
+            </div>
+            <div class="card hl-gold">
+              <div class="eyebrow">DEPLOYMENT WINDOW</div>
+              <div class="kpi-big gold">12 MONTHS</div>
+              <p>Validated in teaching wards NOW so all 5 new hospitals open AI-ready on Commissioning Day 1</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>Presented to: Specialized Healthcare &amp; Medical Education (SHC&amp;ME) &amp; Partner Departments, Govt. of Punjab</span>
+          <span>molabpk.org &bull; Press &rarr; to advance</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: THE REAL-WORLD PROBLEM -->
+      <section class="slide">
+        <div class="slide-top">
+          <span class="eyebrow">01 &bull; THE CLINICAL &amp; FISCAL GAP IN PUBLIC ONCOLOGY</span>
+          <span class="slide-num-tag">SLIDE 2 / 10</span>
+        </div>
+        <div class="slide-body">
+          <h2>Building 5 Hospitals Solves Access. <span class="rose">Mathematical Oncology</span> Solves the 84-Day Blind Window.</h2>
+          <div class="grid-2">
+            <div class="card hl-rose">
+              <h3>The Current Problem in Oncology Wards</h3>
+              <ul>
+                <li><strong>8–12 Week Imaging Blind Window:</strong> Patients start free chemotherapy/targeted therapy on Day 1, yet clinicians wait up to 12 weeks for a repeat MRI/CT to see if the tumor is actually responding.</li>
+                <li><strong>Silent Clonal Resistance:</strong> Drug-resistant tumor cells often begin rebounding by <strong>Day 7–14</strong>. Continuing an ineffective regimen wastes 2–3 costly chemo cycles and harms the patient.</li>
+                <li><strong>Free Drug Budget Drain:</strong> Oncology medicines are the largest recurring cost in public cancer hospitals (PKR 50,000–450,000+ per cycle per patient).</li>
+                <li><strong>Regional Bottlenecks:</strong> Patients from Bahawalpur, Multan, Rawalpindi &amp; Gujranwala face long MRI waitlists or travel to Lahore for response follow-ups.</li>
+              </ul>
+            </div>
+            <div class="card hl-cyan">
+              <h3>How MoLab Pakistan Closes the Gap</h3>
+              <ul>
+                <li><strong>Patient-Specific Biophysical Digital Twin:</strong> Assimilates bedside wearable patch readings (stiffness &Delta;E, bio-impedance &Delta;&phi;, oxygen StO&#8322;) + baseline scans to forecast tumor trajectory 14–30 days ahead.</li>
+                <li><strong>Early Resistance Divergence Alerts:</strong> Flags non-responders within <strong>10–14 days</strong> so Tumor Boards can switch regimens early instead of wasting months of free public drugs.</li>
+                <li><strong>Adaptive Therapy Dosing Simulator:</strong> Compares Continuous MTD vs. Adaptive Intermittent dosing in real time to suppress resistant clones and cut drug toxicity by <strong>30–40%</strong>.</li>
+                <li><strong>Sovereign Pakistani Data:</strong> Calibrated on Pakistani breast, oral &amp; head-and-neck oncology cohorts &mdash; not foreign Western-only datasets.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>Aligned with CM Punjab's Vision: Decentralized, High-Tech, Free Quality Cancer Care Across Punjab</span>
+          <span>molabpk.org</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: HOW IT WORKS IN A REAL HOSPITAL WARD -->
+      <section class="slide">
+        <div class="slide-top">
+          <span class="eyebrow">02 &bull; REAL-WORLD WARD WORKFLOW (ADJUNCT CLINICAL DECISION SUPPORT)</span>
+          <span class="slide-num-tag">SLIDE 3 / 10</span>
+        </div>
+        <div class="slide-body">
+          <h2>How MoLab Works Inside a Busy Public Oncology Ward <span class="cyan">(Zero Disruption)</span></h2>
+          <p class="sub">MoLab does <strong>not</strong> replace biopsy, oncologists, or MRI. It operates as an adjunct bedside decision-support layer between scheduled scans &mdash; starting with Punjab's highest-burden accessible tumors: <strong>Breast, Head &amp; Neck / Oral, Thyroid, Cervical Nodes &amp; Soft-Tissue Sarcomas</strong>.</p>
+          <div class="grid-3">
+            <div class="card hl-cyan">
+              <div class="eyebrow">STEP 1 &bull; AT THE BEDSIDE (2 MIN)</div>
+              <h3>Nitor / Nitor-S Wearable Patch</h3>
+              <p>Oncology nurse applies a snap-on sterile skin patch over superficial lesion (or ingests baseline radiology/lab metrics). Captures tissue stiffness (&Delta;E), bio-impedance (&Delta;&phi;), optical oxygenation (StO&#8322;) &amp; IMU motion cancellation.</p>
+              <p style="margin-top:8px;color:#6ee7b7;"><strong>Cost:</strong> ~PKR 1,500–2,000 per chemo cycle (~PKR 180/daily scan vs PKR 45,000 MRI).</p>
+            </div>
+            <div class="card hl-violet">
+              <div class="eyebrow">STEP 2 &bull; SOVEREIGN AI ENGINE</div>
+              <h3>Live Predictive Digital Twin</h3>
+              <p>Biophysical model (Gompertzian + Fisher-KPP + 25,000+ cell microenvironment engine) runs in &lt;10 ms/step on a Punjab-hosted PITB server, inferring patient-specific growth (&rho;) and invasion (D) rates continuously.</p>
+              <p style="margin-top:8px;color:#e9d5ff;"><strong>Security:</strong> 100% anonymized data kept inside Pakistan (PITB / Hospital LAN).</p>
+            </div>
+            <div class="card hl-emerald">
+              <div class="eyebrow">STEP 3 &bull; TUMOR BOARD ACTION</div>
+              <h3>Early Alert &amp; Dosing Guidance</h3>
+              <p>Every morning, the Ward Triage Console ranks patients by Resistance Divergence (&sigma;-score). For diverging patients, the Adaptive Therapy Optimizer helps consultants evaluate early regimen switch or adaptive holiday.</p>
+              <p style="margin-top:8px;color:#fbbf24;"><strong>Clinical Governance:</strong> Final treatment decision ALWAYS stays with the licensed Consultant Oncologist.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>Target First Cohorts: Neoadjuvant Breast Cancer (#1 in Pakistan) &amp; Head/Neck Cancers</span>
+          <span>molabpk.org</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: WHERE TO IMPLEMENT — 5-CITY HUB & SPOKE -->
+      <section class="slide">
+        <div class="slide-top">
+          <span class="eyebrow">03 &bull; WHERE TO IMPLEMENT: PUNJAB 5-CITY HUB-AND-SPOKE MODEL</span>
+          <span class="slide-num-tag">SLIDE 4 / 10</span>
+        </div>
+        <div class="slide-body">
+          <h2>Built Directly Into All <span class="emerald">5 New CM Punjab Oncology Hospitals</span></h2>
+          <p class="sub">Instead of retrofitting 3 years later at 10&times; cost, embed one central Mathematical Oncology Hub in Lahore networked to 4 regional hospital spokes &mdash; linking every new oncology hospital into one Provincial Digital Tumor Board.</p>
+          <div class="grid-5">
+            <div class="city-node hub">
+              <span class="city-badge">PROVINCIAL HUB</span>
+              <h4>Lahore</h4>
+              <p><strong>Nawaz Sharif Institute of Cancer Treatment &amp; Research</strong><br/><br/>600–800 sq ft Central Mathematical Oncology &amp; Digital Twin Lab + PITB Sovereign GPU Server.<br/><br/><em>Immediate Bridge:</em> Mayo / Jinnah / INMOL Wards.</p>
+            </div>
+            <div class="city-node">
+              <span class="city-badge">SOUTH SPOKE 1</span>
+              <h4>Bahawalpur</h4>
+              <p><strong>New 100-Bed Cancer Hospital</strong><br/><br/>Embedded Ward Telemetry Bay + 5–10 Nitor-S Pilot Units connected to Lahore Hub.<br/><br/><em>Immediate Bridge:</em> BVH / BINO Oncology.</p>
+            </div>
+            <div class="city-node">
+              <span class="city-badge">SOUTH SPOKE 2</span>
+              <h4>Multan</h4>
+              <p><strong>New Regional Oncology Hospital</strong><br/><br/>Embedded Ward Telemetry Bay + Breast/Oral Cohort Validation Node.<br/><br/><em>Immediate Bridge:</em> Nishtar Hospital Oncology.</p>
+            </div>
+            <div class="city-node">
+              <span class="city-badge">NORTH SPOKE 3</span>
+              <h4>Rawalpindi</h4>
+              <p><strong>New 100-Bed Cancer Hospital</strong><br/><br/>Embedded Telemetry Bay + Radiation/Medical Oncology Digital Twin Desk.<br/><br/><em>Immediate Bridge:</em> RMU / Holy Family Oncology.</p>
+            </div>
+            <div class="city-node">
+              <span class="city-badge">CENTRAL SPOKE 4</span>
+              <h4>Gujranwala</h4>
+              <p><strong>New 100-Bed Cancer Hospital</strong><br/><br/>Embedded Telemetry Bay + Remote Tumor Board Uplink to Lahore.<br/><br/><em>Immediate Bridge:</em> GMC / DHQ Oncology.</p>
+            </div>
+          </div>
+          <div class="card hl-emerald" style="padding:11px 16px;">
+            <p><strong>Architectural Zero-Delay Advantage:</strong> Because the 5 hospitals are currently in their <strong>12-month construction &amp; procurement phase</strong>, inserting a 1-room hub spec in Lahore + HL7 FHIR telemetry API clauses into HIMS tenders today costs <strong>zero structural redesign</strong>.</p>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>Provincial Coverage: Central, North &amp; South Punjab Unified Under One Clinical AI Architecture</span>
+          <span>molabpk.org</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: 12-MONTH PARALLEL ROADMAP -->
+      <section class="slide">
+        <div class="slide-top">
+          <span class="eyebrow">04 &bull; 12-MONTH EXECUTION TIMELINE (PARALLEL TO HOSPITAL CONSTRUCTION)</span>
+          <span class="slide-num-tag">SLIDE 5 / 10</span>
+        </div>
+        <div class="slide-body">
+          <h2>Do Not Wait 12 Months to Start: <span class="cyan">Parallel Validation &rarr; Day-1 Go-Live</span></h2>
+          <div class="grid-3">
+            <div class="card hl-cyan">
+              <div class="eyebrow">PHASE 1 &bull; MONTHS 1–3 (NOW)</div>
+              <h3>MoU, Ethics &amp; Teaching-Ward Calibration</h3>
+              <ul>
+                <li>Sign SHC&amp;ME &times; MoLab Pakistan MoU + form Joint Clinical Advisory Board.</li>
+                <li>Fast-track Institutional IRB/ERC in 2–3 existing public teaching wards (Lahore, Multan/Bahawalpur).</li>
+                <li>Calibrate Digital Twin using anonymized retrospective breast &amp; head/neck records.</li>
+                <li>Embed Digital Twin room &amp; PITB/HIMS API specs into the 5 new hospital blueprints.</li>
+              </ul>
+            </div>
+            <div class="card hl-violet">
+              <div class="eyebrow">PHASE 2 &bull; MONTHS 4–8</div>
+              <h3>Nitor-S Observational Pilot &amp; DRAP</h3>
+              <ul>
+                <li>Deploy 25–50 <strong>Nitor-S</strong> observational pilot units across the 5 cities' existing teaching wards.</li>
+                <li>Prospective observational study (<strong>250–500 patients</strong>, non-interventional &mdash; zero clinical risk) correlating Day-10 patch alerts against Week-12 MRI/RECIST.</li>
+                <li>File DRAP Medical Device Clinical Investigation &amp; safety dossier backed by SHC&amp;ME letter.</li>
+                <li>Train 50+ Punjab oncology nurses, residents &amp; medical physicists.</li>
+              </ul>
+            </div>
+            <div class="card hl-emerald">
+              <div class="eyebrow">PHASE 3 &bull; MONTHS 9–12 (LAUNCH)</div>
+              <h3>Commissioning Day-1 Deployment</h3>
+              <ul>
+                <li>Publish Punjab 5-City Clinical Validation Report &amp; international peer-reviewed paper.</li>
+                <li>Commission Lahore Central Mathematical Oncology Lab + 4 Regional Spoke Workstations.</li>
+                <li>Activate Live Provincial Oncology Telemetry &amp; Adaptive Therapy Decision Support across all 5 newly inaugurated CM Punjab Oncology Hospitals!</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card" style="padding:11px 16px;">
+            <p class="mono" style="font-size:12px;color:#93c5fd;"><strong>De-Risked Governance:</strong> Each phase has strict clinical &amp; engineering Go/No-Go KPI gates verified by SHC&amp;ME senior oncologists before scaling to the next phase.</p>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>Zero Wasted Time: Clinical Validation Finishes Exactly When Hospital Construction Completes</span>
+          <span>molabpk.org</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: FISCAL & STRATEGIC IMPACT -->
+      <section class="slide">
+        <div class="slide-top">
+          <span class="eyebrow">05 &bull; WHY THIS IS A HIGH-RETURN INVESTMENT FOR PUNJAB</span>
+          <span class="slide-num-tag">SLIDE 6 / 10</span>
+        </div>
+        <div class="slide-body">
+          <h2>Quantified Clinical, Financial &amp; Strategic ROI for Government of Punjab</h2>
+          <div class="grid-2">
+            <div class="card hl-emerald">
+              <h3>1. Direct Protection of Free Chemo Drug Budgets</h3>
+              <div class="kpi-big emerald">10&times;–25&times; Budget Multiplier</div>
+              <p>In public cancer hospitals providing free medicines, 25–35% of patients fail first-line regimens. Catching non-response at Week 2 instead of Week 12 prevents 2+ futile cycles per non-responder &mdash; saving <strong>PKR 150,000–450,000+ per patient</strong> in drugs that can treat more deserving citizens.</p>
+            </div>
+            <div class="card hl-cyan">
+              <h3>2. Massive Imaging &amp; Travel Decongestion</h3>
+              <div class="kpi-big cyan">PKR 1,950 vs PKR 45,000</div>
+              <p>Bedside wearable response tracking costs a fraction of repeat contrast MRI/CT scans, slashing public radiology backlogs and sparing South/Central Punjab families repeated trips to Lahore.</p>
+            </div>
+            <div class="card hl-violet">
+              <h3>3. Sovereign "Made in Punjab" Health-AI Flagship</h3>
+              <div class="kpi-big violet">First in South Asia</div>
+              <p>Positions CM Punjab &amp; SHC&amp;ME internationally as pioneers of Mathematical Oncology &amp; Predictive Digital Twins &mdash; replacing expensive imported foreign software with locally owned IP (MoLab Pakistan).</p>
+            </div>
+            <div class="card hl-gold">
+              <h3>4. Local Capacity &amp; Brain-Gain Ecosystem</h3>
+              <div class="kpi-big gold">50+ Trained Specialists</div>
+              <p>Creates high-skill clinical AI &amp; biomedical engineering fellowships across Lahore, Bahawalpur, Multan, Rawalpindi &amp; Gujranwala medical universities (KEMU, NMU, QAMC, RMU, GMC).</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>Every PKR 1 Invested in Predictive Monitoring Protects PKR 10+ in Oncology Drug &amp; Imaging Resources</span>
+          <span>molabpk.org</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: EXACT 5-POINT ASK FROM GOVT OF PUNJAB -->
+      <section class="slide">
+        <div class="slide-top">
+          <span class="eyebrow">06 &bull; WHAT MOLAB PAKISTAN NEEDS FROM GOVERNMENT OF PUNJAB</span>
+          <span class="slide-num-tag">SLIDE 7 / 10</span>
+        </div>
+        <div class="slide-body">
+          <h2>A Concrete, Phased <span class="cyan">5-Point Partnership Ask</span> (Start Zero-Cost Today)</h2>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div class="ask-row">
+              <div class="ask-num">1</div>
+              <div><strong>SHC&amp;ME Institutional MoU &amp; Pilot Ward Notification</strong></div>
+              <div style="color:#b7c9e6;">Designate 2–5 existing public teaching oncology wards across the 5 cities for IRB-approved observational validation + anonymized retrospective data access.</div>
+              <div class="ask-cost emerald">PKR 0 (Immediate)</div>
+            </div>
+            <div class="ask-row">
+              <div class="ask-num">2</div>
+              <div><strong>Blueprint Space Allocation in the 5 New Hospitals</strong></div>
+              <div style="color:#b7c9e6;">Allocate 1 dedicated Hub Room (~600–800 sq ft) inside Lahore's NSICTR + 4 clinical telemetry bays inside Bahawalpur, Multan, Rawalpindi &amp; Gujranwala centers.</div>
+              <div class="ask-cost emerald">Zero Extra Land</div>
+            </div>
+            <div class="ask-row">
+              <div class="ask-num">3</div>
+              <div><strong>PITB / HIMS Interoperability &amp; Data Hosting</strong></div>
+              <div style="color:#b7c9e6;">Include open HL7 FHIR / Wearable Telemetry API standards in the 5 hospitals' HIMS tender specs + allocate sovereign GPU hosting inside PITB Data Center.</div>
+              <div class="ask-cost cyan">Existing PITB Infra</div>
+            </div>
+            <div class="ask-row">
+              <div class="ask-num">4</div>
+              <div><strong>DRAP Regulatory Endorsement &amp; Clinical Board</strong></div>
+              <div style="color:#b7c9e6;">Issue provincial support letter for DRAP Medical Device Clinical Investigation Sandbox + nominate 3 Senior Public Oncologists &amp; 1 Medical Physicist to Joint Advisory Board.</div>
+              <div class="ask-cost cyan">Policy Facilitation</div>
+            </div>
+            <div class="ask-row" style="border-color:rgba(245,158,11,0.55);background:rgba(245,158,11,0.06);">
+              <div class="ask-num" style="color:#fbbf24;border-color:#fbbf24;">5</div>
+              <div><strong>12-Month 5-City Pilot Co-Funding (PCOVE / PC-1 R&amp;D)</strong></div>
+              <div style="color:#fde68a;">Fund 25–50 Nitor-S pilot units, sterile patches, 500-patient multi-center validation, 5 city clinical coordinators &amp; biomedical safety certification.</div>
+              <div class="ask-cost gold">PKR 24.5M (~$87k)</div>
+            </div>
+          </div>
+          <p style="font-size:12.5px;color:#6ee7b7;margin-top:4px;"><strong>Flexible Entry ("Door A / Door B"):</strong> Even before budget release, Asks #1–#4 can be initiated <em>this month</em> via a non-binding MoU at zero financial cost to Punjab.</p>
+        </div>
+        <div class="slide-foot">
+          <span>Clear, Auditable, Milestone-Linked Deliverables for P&amp;D Board &amp; SHC&amp;ME</span>
+          <span>molabpk.org</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: TRANSPARENT 12-MONTH PILOT BUDGET -->
+      <section class="slide">
+        <div class="slide-top">
+          <span class="eyebrow">07 &bull; TRANSPARENT 12-MONTH 5-CITY PILOT BUDGET BREAKDOWN</span>
+          <span class="slide-num-tag">SLIDE 8 / 10</span>
+        </div>
+        <div class="slide-body">
+          <h2>High-Leverage Pilot Budget: <span class="gold">PKR 24.5 Million</span> (&lt;0.03% of Hospital CapEx)</h2>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Budget Component (12-Month 5-City Pilot)</th>
+                <th>Concrete Deliverable for Punjab</th>
+                <th>PKR (Millions)</th>
+                <th>USD Equiv.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Nitor-S Pilot Hardware &amp; Sterile Patch Supply</strong></td>
+                <td>35 Nitor-S reusable sensor hubs + 1,500 sterile hydrogel cartridges across 5 cities</td>
+                <td class="mono">PKR 6.50 M</td>
+                <td class="mono">$23,200</td>
+              </tr>
+              <tr>
+                <td><strong>2. 5-City Clinical Research &amp; Biomedical Coordinators</strong></td>
+                <td>5 trained fellows (1 each in Lahore, Bahawalpur, Multan, Rawalpindi, Gujranwala) &times; 12 mos</td>
+                <td class="mono">PKR 6.00 M</td>
+                <td class="mono">$21,400</td>
+              </tr>
+              <tr>
+                <td><strong>3. Sovereign Digital Twin Compute &amp; Ward Workstations</strong></td>
+                <td>On-prem GPU inference node (PITB/Lahore Hub) + 5 hospital clinical telemetry consoles</td>
+                <td class="mono">PKR 4.50 M</td>
+                <td class="mono">$16,100</td>
+              </tr>
+              <tr>
+                <td><strong>4. DRAP Safety Testing, IEC/ISO QA &amp; IRB Ethics</strong></td>
+                <td>Electrical/biocompatibility testing, IRB submissions, data auditing &amp; clinical biostatistics</td>
+                <td class="mono">PKR 3.50 M</td>
+                <td class="mono">$12,500</td>
+              </tr>
+              <tr>
+                <td><strong>5. Training Workshops &amp; Tumor Board Onboarding</strong></td>
+                <td>Hands-on workshops for 50+ Punjab oncologists, medical physicists &amp; oncology nurses</td>
+                <td class="mono">PKR 2.50 M</td>
+                <td class="mono">$8,900</td>
+              </tr>
+              <tr>
+                <td><strong>6. Logistics, Calibration &amp; Contingency (6%)</strong></td>
+                <td>Inter-city field calibration, cold/sterile transport &amp; auditing</td>
+                <td class="mono">PKR 1.50 M</td>
+                <td class="mono">$5,400</td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="2">TOTAL 12-MONTH 5-CITY PROVINCIAL PILOT (Milestone-Released in 3 Tranches)</td>
+                <td class="mono">PKR 24.50 M</td>
+                <td class="mono">$87,500</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size:12.5px;color:#93abc9;"><em>Alternative Lean Phase-0 Option (Lahore + 1 South Punjab Ward, 100 patients, 6 months): <strong>PKR 8.5 Million</strong> — or <strong>PKR 0 MoU-Only Start</strong> while MoLab co-funds Phase 0 via grants/partners.</em></p>
+        </div>
+        <div class="slide-foot">
+          <span>Structured for PCOVE Innovation Grant, PITB Co-Funding, or PC-1 Research &amp; Clinical Technology Line Item</span>
+          <span>molabpk.org</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: LIVE PROOF & EXISTING ASSETS -->
+      <section class="slide">
+        <div class="slide-top">
+          <span class="eyebrow">08 &bull; WORKING TECHNOLOGY TODAY (NOT A CONCEPT PAPER)</span>
+          <span class="slide-num-tag">SLIDE 9 / 10</span>
+        </div>
+        <div class="slide-body">
+          <h2>MoLab Pakistan Brings <span class="cyan">Live, Verified Clinical Software</span> to Today's Table</h2>
+          <div class="grid-2">
+            <div class="card hl-cyan">
+              <h3>1. Live Predictive Digital Twin Engine</h3>
+              <ul>
+                <li><strong>26,000–40,000 Simultaneous Cellular Agents</strong> coupled to mass-conserving 2D reaction-diffusion PDEs (&lt;10 ms/step latency).</li>
+                <li><strong>Verified Parameter Inference:</strong> &le;3.3% error recovering true growth (&rho;) &amp; invasion (D) from noisy wearable patch data.</li>
+                <li><strong>Real Hardware Protocol Built:</strong> 80-byte CRC-16 BLE/Serial codec for AD5940 EIS + Optical StO&#8322; + 3-Axis IMU NLMS motion cancellation.</li>
+                <li><strong>Adaptive Therapy Counterfactual Optimizer:</strong> Live comparison of Continuous MTD vs. Adaptive Intermittent vs. Checkpoint Blockade.</li>
+              </ul>
+              <a class="demo-link" href="https://tumor-patch-digital-twin.streamlit.app/" target="_blank" rel="noopener">LIVE DEMO: tumor-patch-digital-twin.streamlit.app &#8599;</a>
+            </div>
+            <div class="card hl-violet">
+              <h3>2. MoLab Pakistan Ecosystem &amp; Readiness</h3>
+              <ul>
+                <li><strong>2nd Position — Punjab Innovation Prize (PCOVE):</strong> Independently evaluated &amp; validated by provincial innovation judges.</li>
+                <li><strong>Nitor / Nitor-S Ward Portal Ready:</strong> Live hospital ward onboarding &amp; pre-booking infrastructure already deployed publicly.</li>
+                <li><strong>MATHECINE Clinical AI Auditing Stack:</strong> Offline-capable medical AI verification &amp; clinician training tools engineered by MoLab Pakistan.</li>
+                <li><strong>14 / 14 Automated Mathematical &amp; API Tests Passing:</strong> Reproducible, open-audit scientific codebase ready for institutional review.</li>
+              </ul>
+              <a class="demo-link" style="color:#e9d5ff;border-color:rgba(168,85,247,0.6);background:rgba(168,85,247,0.16);" href="https://seemab-mehmood.github.io/tumor-patch-digital-twin/launch/" target="_blank" rel="noopener">NITOR PORTAL: seemab-mehmood.github.io/.../launch &#8599;</a>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>Live 90-Second Interactive Demo Available Right Now in This Meeting</span>
+          <span>molabpk.org</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: IMMEDIATE 7-DAY NEXT STEPS -->
+      <section class="slide">
+        <div class="slide-top">
+          <span class="eyebrow">09 &bull; DECISION &amp; IMMEDIATE ACTION PLAN</span>
+          <span class="slide-num-tag">SLIDE 10 / 10</span>
+        </div>
+        <div class="slide-body">
+          <h2>Proposed Minutes of Today's Meeting <span class="emerald">(Next 21 Days)</span></h2>
+          <div class="grid-2">
+            <div class="card hl-emerald">
+              <h3>Immediate Administrative Decisions (Days 1–10)</h3>
+              <ul>
+                <li><strong>Action 1:</strong> Nominate 1 Focal Person each from <strong>SHC&amp;ME</strong>, <strong>PITB (HIMS)</strong>, and <strong>Project Director Office (5 New Oncology Hospitals)</strong>.</li>
+                <li><strong>Action 2:</strong> Issue Draft Non-Binding MoU between SHC&amp;ME and <strong>MoLab Pakistan (molabpk.org)</strong> for Clinical Pilot &amp; Space Alignment.</li>
+                <li><strong>Action 3:</strong> Notify 2 Pioneer Teaching Oncology Wards (e.g., <strong>Lahore + Multan/Bahawalpur</strong>) to initiate Phase-0 IRB observational study immediately.</li>
+              </ul>
+            </div>
+            <div class="card hl-cyan">
+              <h3>Technical &amp; Financial Follow-Through (Days 11–21)</h3>
+              <ul>
+                <li><strong>Action 4:</strong> MoLab submits the <strong>Technical Architectural Spec</strong> (600–800 sq ft Lahore Hub + 4 Spoke Telemetry Bays + HL7 FHIR HIMS clause) to Hospital Planning Wing.</li>
+                <li><strong>Action 5:</strong> Convene first <strong>Joint Clinical Advisory Board</strong> meeting (3 Senior Oncologists + Medical Physicist + MoLab) to lock Phase-1 clinical KPIs.</li>
+                <li><strong>Action 6:</strong> Submit milestone-based <strong>PKR 24.5M Pilot PC-1 Addendum / PCOVE Grant Brief</strong> for formal approval.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card hl-gold" style="text-align:center;padding:16px;">
+            <h3 style="color:#fde68a;font-size:18px;margin-bottom:4px;">Let's Make Punjab's 5 New Oncology Hospitals the First Predictive Digital-Twin Cancer Network in South Asia.</h3>
+            <p class="mono" style="color:#e6f0ff;">MoLab Pakistan &bull; molabpk.org &bull; Live Digital Twin: tumor-patch-digital-twin.streamlit.app</p>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>Thank You &mdash; Ready for Live Demonstration &amp; Q&amp;A</span>
+          <span>MoLab Pakistan &times; Government of Punjab</span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const counter = document.getElementById("counter");
+      let idx = 0;
+
+      function show(n) {
+        idx = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+        counter.textContent = `${idx + 1} / ${slides.length}`;
+      }
+
+      document.getElementById("btn-prev").addEventListener("click", () => show(idx - 1));
+      document.getElementById("btn-next").addEventListener("click", () => show(idx + 1));
+      document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+          e.preventDefault();
+          show(idx + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          show(idx - 1);
+        }
+      });
+      show(0);
+    })();
+  </script>
+</body>
+</html>

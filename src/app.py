@@ -50,6 +50,7 @@ except ImportError:
 BASE_DIR: Path = Path(__file__).resolve().parent.parent
 FRONTEND_DIR: Path = BASE_DIR / "frontend"
 LAUNCH_DIR: Path = BASE_DIR / "launch"
+PITCH_DIR: Path = BASE_DIR / "punjab_pitch"
 LEADS_FILE: Path = LAUNCH_DIR / "submissions.jsonl"
 
 FRAME_MAGIC: bytes = b"TWIN"
@@ -946,6 +947,8 @@ if FRONTEND_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
 if LAUNCH_DIR.exists():
     app.mount("/launch", StaticFiles(directory=str(LAUNCH_DIR), html=True), name="launch")
+if PITCH_DIR.exists():
+    app.mount("/pitch", StaticFiles(directory=str(PITCH_DIR), html=True), name="pitch")
 
 
 _leads_lock = threading.Lock()
